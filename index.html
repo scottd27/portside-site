@@ -63,7 +63,7 @@ a{color:var(--navy)}
 <main id="top">
 <section class="wrap hero">
   <span class="first">THE BOATING APP FOR WHERE TO GO, WHEN TO GO AND WHAT'S THERE</span>
-  <h1>Plan the day. Customize your itinerary. Go.</h1>
+  <h1>Plan the day. Customize your itinerary. <span class="aq">Go.</span></h1>
   <p class="lede">PORTSIDE is the boating app for planning a day on the water anywhere in the U.S. Pick the harbor, the hour and where you will tie up, see the conditions along the way, and find the docks, fuel, restaurants and things to do once you are there. Where live dock and mooring sensors are in, you see what is open right now. Free for boaters.</p>
 
 
@@ -87,7 +87,7 @@ a{color:var(--navy)}
 </style>
 <section class="wrap feat" id="features">
   <div class="intro">
-    <h2>Customize your itinerary.</h2>
+    <h2>Customize your <span class="aq">itinerary.</span></h2>
     <p>Where to go, when to go and what is there, for any harbor in the U.S. you add to your list. Screens below are from the PORTSIDE app for iPhone and Android.</p>
   </div>
 
@@ -149,7 +149,7 @@ a{color:var(--navy)}
   <div class="box">
     <img src="portside-pay.png" alt="PORTSIDE PAY - secure dockage and fuel payments">
     <div>
-      <h2>Check in and pay from the helm.</h2>
+      <h2>Check in and pay <span class="aq">from the helm.</span></h2>
       <p>Portside Pay is how you settle up at a dock, a mooring or a fuel pump without leaving the boat or hunting for the attendant. Your card is stored once, with the payment processor, Square or Stripe, and every charge goes straight to the dock or marina you are paying.</p>
       <div class="steps">
         <div class="step"><b>1. Scan or tap</b><span>Every Portside dock and mooring ball carries a QR code. Scan it when you tie up, or tap Check in on the destination screen. No app yet? The code opens a web page that does the same thing.</span></div>
@@ -174,7 +174,7 @@ a{color:var(--navy)}
 .pl .act{font-family:var(--mono);font-size:11.5px;color:var(--navy);margin-top:8px;display:block}
 </style>
 <section class="wrap five">
-  <h2>Five kinds of places.</h2>
+  <h2>Five kinds of <span class="aq">places.</span></h2>
   <p class="sub">Where you tie up, fuel up and eat. Where HarborFlo sensors are on the dock or the ball, the app shows what they see, live. Patent pending on the dock and mooring occupancy methods.</p>
   <div class="grid5">
     <div class="pl"><img src="place-town.jpg" alt="Town dock with boats tied alongside and the waterfront behind" width="900" height="600" loading="lazy"><h3>Town docks</h3><p>Open spots, the time limit and the price before you commit.</p><span class="act">watch, check in, pay</span></div>
@@ -228,7 +228,7 @@ a{color:var(--navy)}
 <section class="wrap req" id="request">
   <div class="box">
     <div>
-      <h2>Get Portside.</h2>
+      <h2>Get <span class="aq">Portside.</span></h2>
       <p>PORTSIDE is available now for iPhone and Android. Tell us your email and which phone you carry and we send you the install link the same day, with your home harbor already set up.</p>
       <p class="small" style="margin-top:14px">Free for boaters. One email with your link, nothing else.</p>
     </div>
@@ -266,5 +266,20 @@ window.location.href='mailto:scott@harborflo.com?subject='+encodeURIComponent('P
 </main>
 
 
+<style>
+/* theme: navy headings, aqua accents */
+:root{--teal:#1F8FA3}
+h1 .aq,h2 .aq,h3 .aq{color:var(--aqua)}
+.hero .first,.frow .kick{color:var(--teal);font-weight:500}
+.feat .intro h2,.pay h2,.five h2,.req h2{position:relative;padding-left:16px}
+.feat .intro h2::before,.pay h2::before,.five h2::before,.req h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:var(--aqua)}
+.frow h3{color:var(--navy)}
+.frow ul li::marker,.steps .step b::before{color:var(--aqua)}
+.step b{color:var(--navy)}
+.pl h3{color:var(--navy)}
+.pl .act{color:var(--teal)}
+.feat .intro p,.pay p,.five p,.req p{color:var(--ink)}
+
+.kick,.first{color:var(--teal)!important}.pl .act{color:var(--teal)!important}</style>
 </body>
 </html>
