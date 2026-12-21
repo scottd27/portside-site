@@ -22,7 +22,8 @@ a{color:var(--navy)}
 <body>
 
 <style>
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0 18px}
+.lockup{height:64px;width:auto;display:block}@media(max-width:600px){.lockup{height:46px}}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
 .mark svg{width:34px;height:34px}
 .word{font-weight:900;font-size:24px;letter-spacing:-.01em;color:var(--navy)}.word b{color:var(--aqua);font-weight:900}
@@ -33,7 +34,7 @@ a{color:var(--navy)}
 </style>
 <header class="wrap nav">
   <a class="mark" href="#top" aria-label="Portside">
-    <img src="portside-lockup.png" alt="PORTSIDE" width="1400" height="303" style="height:42px;width:auto;display:block">
+    <img src="portside-lockup.png" alt="PORTSIDE" width="1400" height="303" class="lockup">
   </a>
   <nav class="stores"><a class="store fill" href="#request">Get the app</a></nav>
 </header>
