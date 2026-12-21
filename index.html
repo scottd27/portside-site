@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORTSIDE - the boating app with live dock and mooring availability</title>
+<meta name="claude:search" content="portside.boats - the PORTSIDE boating app: plan the day, customize your itinerary, where to go, when to go and what is there, with screens from the app, five kinds of places, and a form to get the app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{--navy:#152D4C;--aqua:#5BC0D1;--ink:#22323F;--mist:#64788C;--paper:#F6F7F4;--water:#E7F0F4;--land:#F1F0EA;--line:#CBD6E0;--open:#2FA86A;--taken:#E0A32E;--display:'Archivo',Helvetica,Arial,sans-serif;--mono:'IBM Plex Mono',Menlo,monospace;color-scheme:light}
+/* layout: the app screens carry the page */
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.5}
+h1,h2,h3{text-wrap:balance;margin:0;color:var(--navy)}
+a{color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark svg{width:34px;height:34px}
+.word{font-weight:900;font-size:24px;letter-spacing:-.01em;color:var(--navy)}.word b{color:var(--aqua);font-weight:900}
+.stores{display:flex;gap:8px}
+.store{border:1.5px solid var(--navy);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;white-space:nowrap}
+.store.fill{background:var(--navy);color:#fff}
+@media(max-width:520px){.stores .store:first-child{display:none}}
+</style>
+<header class="wrap nav">
+  <a class="mark" href="#top" aria-label="Portside">
+    <img src="portside-lockup.png" alt="PORTSIDE" width="1400" height="303" style="height:42px;width:auto;display:block">
+  </a>
+  <nav class="stores"><a class="store fill" href="#request">Get the app</a></nav>
+</header>
+
+<style>
+.hero{padding:18px 0 10px}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.02;font-weight:900;letter-spacing:-.02em;max-width:14ch}
+.hero p.lede{font-size:clamp(17px,2vw,20px);max-width:52ch;margin:16px 0 0;color:var(--ink)}
+.hero .first{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mist);margin-bottom:14px}
+.chart{position:relative;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--water);overflow:hidden}
+.chart .legend{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--navy);background:rgba(246,247,244,.85);padding:6px 10px;border-radius:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.chart .note{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:11px;color:var(--mist)}
+@media(max-width:600px){.chart .note{display:none}}
+.d{transition:fill .6s}
+.d.open{fill:var(--open)}.d.taken{fill:var(--taken)}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}70%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+.co{font-family:var(--mono);font-size:12.5px;fill:var(--navy)}
+.co .n{font-weight:500}
+.lbl{font-family:var(--display);font-size:11.5px;fill:var(--mist);letter-spacing:.02em}
+.lbl.big{font-size:13px;fill:var(--navy);font-weight:700}
+.land{fill:var(--land);stroke:var(--navy);stroke-width:1.4}
+.pier{fill:var(--land);stroke:var(--navy);stroke-width:1.2}
+.depth{fill:none;stroke:#C9DCE5;stroke-width:1;stroke-dasharray:3 4}
+.link{fill:none;stroke:var(--aqua);stroke-width:1.2;stroke-dasharray:2 3}
+</style>
+<main id="top">
+<section class="wrap hero">
+  <span class="first">THE BOATING APP FOR WHERE TO GO, WHEN TO GO AND WHAT'S THERE</span>
+  <h1>Plan the day. Customize your itinerary. Go.</h1>
+  <p class="lede">PORTSIDE is the boating app for planning a day on the water anywhere in the U.S. Pick the harbor, the hour and where you will tie up, see the conditions along the way, and find the docks, fuel, restaurants and things to do once you are there. Where live dock and mooring sensors are in, you see what is open right now. Free for boaters.</p>
+
+
+</section>
+
+<style>
+.feat{padding:10px 0 10px}
+.feat .intro h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em}
+.feat .intro p{max-width:56ch;color:var(--ink);margin:10px 0 0}
+.frow{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+.frow.flip .ftext{order:2}
+.frow h3{font-size:clamp(20px,2.4vw,26px);font-weight:900;letter-spacing:-.01em}
+.frow .kick{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--mist);display:block;margin-bottom:8px}
+.frow p{color:var(--ink);max-width:48ch;margin:10px 0 0}
+.frow ul{margin:12px 0 0;padding-left:18px;color:var(--ink)}
+.frow li{margin:4px 0}
+.frow .shot{display:flex;justify-content:center}
+.frow .shot img{width:min(300px,100%);height:auto;display:block;border:2px solid var(--navy);border-radius:26px;background:#fff;box-shadow:0 16px 40px rgba(21,45,76,.12)}
+@media(max-width:760px){.frow{grid-template-columns:1fr;gap:18px}.frow.flip .ftext{order:0}}
+</style>
+<section class="wrap feat" id="features">
+  <div class="intro">
+    <h2>Customize your itinerary.</h2>
+    <p>Where to go, when to go and what is there, for any harbor in the U.S. you add to your list. Screens below are from the PORTSIDE app for iPhone and Android.</p>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="kick">HOME PORT</span><h3>Start with your boat and your water.</h3><p>Set your home port and your boat once. PORTSIDE keeps the measured wind, sea state, tide, visibility and any National Weather Service warnings for that spot on the first screen, so you know before you walk down the dock.</p></div>
+    <div class="shot"><img src="screen-home.jpg" alt="PORTSIDE home screen with home port, boat, gale warning and current conditions" loading="lazy"></div>
+  </div>
+
+  <div class="frow flip">
+    <div class="ftext"><span class="kick">ROLLING WEATHER</span><h3>When to go, hour by hour.</h3><p>Every harbor you follow gets a rolling strip of the next day and a half: settled, lively or rough, judged against the limits you set for your own boat. PORTSIDE picks the best bet for the day and tells you when a harbor turns.</p><ul><li>Today, tomorrow and day three</li><li>Your limits, not a generic forecast</li><li>Dock status beside the water: open, filling, full</li></ul></div>
+    <div class="shot"><img src="screen-plan-grid.jpg" alt="PORTSIDE plan grid: hour by hour water conditions for each harbor with a best bet" loading="lazy"></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="kick">WHERE TO GO</span><h3>Harbors ranked for the day.</h3><p>The same harbors as a list, sorted by distance or by conditions, each with the window when the water is clear, whether the dock is open, how many ways to tie up, the fuel price, and how many places there are to eat and things to do. Star the ones you love and they ride at the top.</p></div>
+    <div class="shot"><img src="screen-plan-list.jpg" alt="PORTSIDE plan list: harbors with conditions, tie ups, fuel price, eat and do counts" loading="lazy"></div>
+  </div>
+
+  <div class="frow flip">
+    <div class="ftext"><span class="kick">WHAT'S THERE</span><h3>Docks, fuel, food and things to do, on the chart.</h3><p>Flip to Discover and the harbor fills in: tie ups, moorings, fuel, dining, treats, spots and shops, each with the walk from the nearest dock. Tap one and it drops into your float plan.</p></div>
+    <div class="shot"><img src="screen-discover.jpg" alt="PORTSIDE discover map of Newport with dining and dock markers on the chart" loading="lazy"></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="kick">YOUR FLOAT PLAN</span><h3>Tie up, fuel, eat.</h3><p>Pick where, when and how you will tie up and PORTSIDE builds the day around it: how much dock is open and whether your boat fits, which moorings are free and how to hail the launch, the fuel docks and their prices, and the tables you can walk into or book. Where HarborFlo sensors are on the dock, the open space is live.</p></div>
+    <div class="shot"><img src="screen-newport.jpg" alt="PORTSIDE destination screen for Newport: tie up options with open space, fuel docks and restaurants" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.five{padding:54px 0 10px}
+.five h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em;max-width:24ch}
+.five p.sub{color:var(--mist);margin:8px 0 26px;max-width:60ch}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid5{grid-template-columns:1fr}}
+.pl{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 10px 16px;min-width:0}
+.pl img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:8px}
+.pl h3{font-size:16px;margin:12px 0 4px;font-weight:700}
+.pl p{margin:0;font-size:14px;color:var(--mist)}
+.pl .act{font-family:var(--mono);font-size:11.5px;color:var(--navy);margin-top:8px;display:block}
+</style>
+<section class="wrap five">
+  <h2>Five kinds of places.</h2>
+  <p class="sub">Where you tie up, fuel up and eat. Where HarborFlo sensors are on the dock or the ball, the app shows what they see, live.</p>
+  <div class="grid5">
+    <div class="pl"><img src="place-town.jpg" alt="Town dock with boats tied alongside and the waterfront behind" width="900" height="600" loading="lazy"><h3>Town docks</h3><p>Open spots, the time limit and the price before you commit.</p><span class="act">book it, check in by text, pay</span></div>
+    <div class="pl"><img src="place-restaurant.jpg" alt="Waterfront restaurant with umbrella tables and a boat at its dock" width="900" height="600" loading="lazy"><h3>Restaurant docks</h3><p>The dock is held with your table. Walk up and sit down.</p><span class="act">reserve, dock held, receipt</span></div>
+    <div class="pl"><img src="place-wharf.jpg" alt="Stone wharf with bollards and a classic sailboat alongside" width="900" height="600" loading="lazy"><h3>Wharves</h3><p>Working wharves and private wharves, booked and run from the app.</p><span class="act">book by the hour or the night</span></div>
+    <div class="pl"><img src="place-fuel.jpg" alt="Fuel dock float with a pump and a boat taking fuel" width="900" height="600" loading="lazy"><h3>Fuel docks</h3><p>Pump free or two boats waiting, and today's price.</p><span class="act">one-tap pay, digital receipt</span></div>
+    <div class="pl"><img src="place-mooring.jpg" alt="Mooring field with balls, a sailboat on a mooring and a launch passing" width="900" height="600" loading="lazy"><h3>Moorings</h3><p>Which balls are free, by the hour or overnight, with the launch schedule.</p><span class="act">book it, scan the ball, pay</span></div>
+  </div>
+</section>
+
+<style>
+.trip{padding:60px 0 20px}
+.trip h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.phones.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}@media(max-width:980px){.phones.five{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.phones.five{grid-template-columns:repeat(2,minmax(0,1fr))}}.ph img{display:block;width:100%;height:auto;border:2px solid var(--navy);border-radius:22px;background:#fff}
+@media(max-width:760px){.phones{grid-template-columns:1fr;max-width:360px}}
+.ph{min-width:0}
+.ph .shell{border:2px solid var(--navy);border-radius:28px;background:#fff;aspect-ratio:9/13.5;padding:14px 12px;display:flex;flex-direction:column;gap:9px;font-size:12px}
+.ph .bar{background:var(--navy);border-radius:8px;padding:7px 10px;margin:-4px -2px 4px;display:flex;align-items:center}.ph .bar img{height:16px;width:auto;display:block}
+.ph .row{border:1px solid var(--line);border-radius:9px;padding:8px 9px}
+.ph .row b{display:block;font-size:12.5px;color:var(--navy)}
+.ph .row span{color:var(--mist)}
+.ph .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:999px;background:#E6F6EC;color:#1F7A4C}
+.ph .pill.a{background:#FBF1DC;color:#8A5E0C}
+.ph .btn{margin-top:auto;background:var(--navy);color:#fff;text-align:center;border-radius:9px;padding:9px;font-weight:700}
+.ph h3{font-size:17px;margin:14px 0 4px}
+.ph p{margin:0;color:var(--mist);font-size:14.5px}
+.ph .wx{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--navy)}
+.tag{font-family:var(--mono);font-size:11px;color:var(--mist)}
+</style>
+
+
+
+
+
+
+<style>
+.req{padding:30px 0 50px}
+.req .box{border-top:1px solid var(--line);padding-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+@media(max-width:820px){.req .box{grid-template-columns:1fr}}
+.req h2{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.015em}
+.req p{color:var(--ink);max-width:46ch;margin:10px 0 0}
+.req form{display:grid;gap:12px}
+.req label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--navy)}
+.req input,.req select,.req textarea{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.req input:focus,.req select:focus,.req textarea:focus{outline:2px solid var(--aqua);outline-offset:1px;border-color:var(--navy)}
+.req .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.req .two{grid-template-columns:1fr}}
+.req button{font:700 15px var(--display);background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px 18px;cursor:pointer}
+.req .small{font-size:13px;color:var(--mist);margin:0}
+</style>
+<section class="wrap req" id="request">
+  <div class="box">
+    <div>
+      <h2>Get Portside.</h2>
+      <p>PORTSIDE is available now for iPhone and Android. Tell us your email and which phone you carry and we send you the install link the same day, with your home harbor already set up.</p>
+      <p class="small" style="margin-top:14px">Free for boaters. One email with your link, nothing else.</p>
+    </div>
+    <form id="reqform" onsubmit="return sendReq(event)">
+      <div class="two">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label>Home port or harbor<input name="port" placeholder="Warwick, RI" required></label>
+        <label>Phone<select name="phone"><option>iPhone</option><option>Android</option></select></label>
+      </div>
+      <div class="two">
+        <label>Boat<input name="boat" placeholder="27 ft powerboat"></label>
+        <label>Where do you like to go?<input name="go" placeholder="Newport, Block Island, Bristol"></label>
+      </div>
+      <label>Anything else<textarea name="note" rows="3" placeholder="Moorings, fuel prices, restaurant docks - what would help most?"></textarea></label>
+      <button type="submit">Send me the app</button>
+    </form>
+  </div>
+</section>
+<script>
+function sendReq(e){e.preventDefault();const f=new FormData(e.target);const g=k=>(f.get(k)||'').toString().trim();
+const body=`Name: ${g('name')}\nEmail: ${g('email')}\nHome port: ${g('port')}\nPhone: ${g('phone')}\nBoat: ${g('boat')}\nLikes to go: ${g('go')}\nNotes: ${g('note')}`;
+window.location.href='mailto:scott@harborflo.com?subject='+encodeURIComponent('Portside install link - '+g('port'))+'&body='+encodeURIComponent(body);return false;}
+</script>
+<footer class="wrap foot">
+  <span>Built for boaters, by boaters, in Rhode Island.</span>
+  <span>PORTSIDE is made by HarborFlo LLC, Lincoln, Rhode Island.</span>
+  <a href="https://harborflo.com">harborflo.com</a>
+  <span>Privacy</span>
+  <span>scott@harborflo.com</span>
+</footer>
+</main>
+
+
+</body>
+</html>
