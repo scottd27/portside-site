@@ -78,6 +78,62 @@ a{color:var(--navy)}
 </section>
 
 <style>
+.how{padding:6px 0 10px}
+.how details{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.how summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:900;font-size:clamp(18px,2.4vw,24px);color:var(--navy);letter-spacing:-.01em}
+.how summary::-webkit-details-marker{display:none}
+.how summary span.t{display:flex;align-items:center;gap:12px}
+.how summary span.t::before{content:"";width:5px;height:1.1em;border-radius:3px;background:var(--aqua)}
+.how summary .chev{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;transition:transform .25s;flex:none}
+.how summary .chev::before{content:"";width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-2px) rotate(45deg)}
+.how details[open] summary .chev{transform:rotate(180deg)}
+.how .body{padding:0 22px 22px}
+.how .sub{color:var(--mist);margin:0 0 14px;font-size:15px}
+.kn{display:grid;grid-template-columns:230px 1fr 1fr;gap:0;margin-top:10px}
+.kn .hd{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--teal);padding:0 14px 6px}
+.kn .c{padding:14px;font-size:14.5px;line-height:1.45;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kn .c.k{background:var(--navy);color:#fff;border:0;border-radius:12px 0 0 12px;margin-bottom:10px}
+.kn .c.k b{display:block;font-size:16px;margin-bottom:3px}.kn .c.k span{color:#9FD9E3;font-size:12.5px}
+.kn .c.m{margin-bottom:10px}
+.kn .c.r{border-radius:0 12px 12px 0;border-right:1px solid var(--line);margin-bottom:10px}
+.kn ul{margin:0;padding-left:16px}.kn li{margin:2px 0}.kn li::marker{color:var(--aqua)}.kn li b{color:var(--navy)}
+.how .foot{margin:6px 0 0;color:var(--mist);font-size:13px}
+@media(max-width:820px){.kn{grid-template-columns:1fr}.kn .hd{display:none}.kn .c.k{border-radius:12px 12px 0 0;margin-bottom:0}.kn .c.m{border-bottom:0}.kn .c.r{border-radius:0 0 12px 12px;border-left:1px solid var(--line)}.kn .c.m,.kn .c.r{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+<section class="wrap how">
+  <details>
+    <summary><span class="t">How smart trip planning works</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p class="sub">Start from whatever you have in mind. The float plan - where, when, tie up - works from any corner.</p>
+      <div class="kn">
+        <div class="hd">YOU KNOW</div><div class="hd">PORTSIDE WORKS OUT</div><div class="hd">THEN HANDS YOU</div>
+
+        <div class="c k"><b>Where you want to go</b><span>a harbor, a town, a restaurant</span></div>
+        <div class="c m"><ul><li><b>When to leave</b> for settled water there and back</li><li><b>The passage leg by leg</b> - wind, sea state and how it will feel on your boat at each point</li><li><b>Where to tie up</b> with room for your length, live where sensors are in</li></ul></div>
+        <div class="c r"><ul><li>Fuel docks and prices on the way and there</li><li>Restaurants with the walk from the dock, table times, own-dock space</li><li>Things to do, shops, treats</li><li>Watch a dock and get told when a space opens or it fills</li><li>Check in and pay from the helm when you land</li></ul></div>
+
+        <div class="c k"><b>When you are free</b><span>this afternoon, Saturday, a three day window</span></div>
+        <div class="c m"><ul><li><b>Which harbors are worth it</b> in that window, ranked by water, distance and what is open</li><li><b>The best bet</b> for your boat and your limits</li><li>Hour by hour for every harbor you follow</li></ul></div>
+        <div class="c r"><ul><li>Tie-up options at each, sized to your boat</li><li>Fuel, eat and do counts so you can compare</li><li>One tap turns a harbor into a full float plan</li></ul></div>
+
+        <div class="c k"><b>What you feel like</b><span>dinner on the water, a beach, a fuel run, ice cream</span></div>
+        <div class="c m"><ul><li><b>Where to find it</b> within reach today</li><li><b>The nearest place to tie up</b> for each, with room for your boat</li><li>When the water is right to get there</li></ul></div>
+        <div class="c r"><ul><li>Table and dock booked together at restaurants</li><li>Fuel price and wait before you commit</li><li>The whole day as a float plan</li></ul></div>
+
+        <div class="c k"><b>Nothing yet</b><span>just want a good day out</span></div>
+        <div class="c m"><ul><li><b>The best bet</b> from the water, your boat and what is open</li><li>Harbors you follow, settled or rough, by the hour</li><li>What turns and when</li></ul></div>
+        <div class="c r"><ul><li>A short list to pick from, with what is there</li><li>Tap one and the plan builds itself</li></ul></div>
+
+        <div class="c k"><b>You are already out</b><span>underway or tied up</span></div>
+        <div class="c m"><ul><li><b>What is changing</b> - conditions turning on the way home, small craft advisories, gale warnings</li><li>How long you have before it does</li><li>Time left at the dock</li></ul></div>
+        <div class="c r"><ul><li>Alternate route and safe harbors</li><li>Extend your stay from your phone</li><li>Update the float plan in one tap</li></ul></div>
+      </div>
+      <p class="foot">Where HarborFlo sensors are on the dock or the ball, the room and the openings are live. Everywhere else, Portside works from hours, rules and reports.</p>
+    </div>
+  </details>
+</section>
+
+<style>
 .feat{padding:10px 0 10px}
 .feat .intro h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em}
 .feat .intro p{max-width:56ch;color:var(--ink);margin:10px 0 0}
