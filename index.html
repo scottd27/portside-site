@@ -118,6 +118,34 @@ a{color:var(--navy)}
 </section>
 
 <style>
+.pay{padding:30px 0 10px}
+.pay .box{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fff;padding:28px}
+@media(max-width:760px){.pay .box{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.pay img{width:220px;height:auto;display:block}
+.pay h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em}
+.pay p{color:var(--ink);max-width:60ch;margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;text-align:left}}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.step b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.step span{font-size:14.5px;color:var(--ink)}
+</style>
+<section class="wrap pay" id="pay">
+  <div class="box">
+    <img src="portside-pay.png" alt="PORTSIDE PAY - secure dockage and fuel payments">
+    <div>
+      <h2>Check in and pay from the helm.</h2>
+      <p>Portside Pay is how you settle up at a dock, a mooring or a fuel pump without leaving the boat or hunting for the attendant. Your card is stored once, with the payment processor, and every charge goes straight to the dock or marina you are paying.</p>
+      <div class="steps">
+        <div class="step"><b>1. Scan or tap</b><span>Every Portside dock and mooring ball carries a QR code. Scan it when you tie up, or tap Check in on the destination screen. No app yet? The code opens a web page that does the same thing.</span></div>
+        <div class="step"><b>2. Say how long</b><span>Confirm your boat and how long you are staying. The timer starts, the dock knows you are there, and you get a receipt. Need more time? Extend from your phone, no walk back to the office.</span></div>
+        <div class="step"><b>3. Fuel and go</b><span>At the fuel dock the pump total lands on your phone. One tap approves it, add a tip if you like, digital receipt. When you cast off, the visit closes itself.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .five{padding:54px 0 10px}
 .five h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.015em;max-width:24ch}
 .five p.sub{color:var(--mist);margin:8px 0 26px;max-width:60ch}
