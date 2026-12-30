@@ -181,6 +181,20 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .screen-caption{min-height:46px;padding:12px 16px;background:#10283E;border-top:1px solid #40617A;color:#C7DCE7;font:500 13px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase}
 
 /* promises */
+.know{padding-top:48px;border-bottom:1px solid var(--line)}
+.know-head{padding-bottom:6px}
+.know-tabs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.know-tab{appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 18px;font:800 clamp(18px,1.9vw,24px)/1.1 var(--display);letter-spacing:-.02em;color:var(--sea);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .15s,border-color .15s}
+.know-tab .n{font:500 13px/1 var(--mono);color:var(--muted);padding:5px 7px;border-radius:7px;background:#EEF4F4}
+.know-tab:hover{border-color:var(--sea)}
+.know-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.know-tab.active .n{background:rgba(255,255,255,.14);color:#CFE9EC}
+.know-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.know .promise{border-bottom:0;padding-block:34px 64px}
+.know-panel[hidden]{display:none}
+.know-panel.active{animation:knowIn .28s ease-out}
+@keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
@@ -360,9 +374,13 @@ form>.button{margin-top:14px}
   </div>
 </section>
 
-<section class="promise shell" id="water">
+<section class="know shell" id="know">
+  <div class="know-head">
+    <p class="eyebrow">Know Portside</p>
+    <div class="know-tabs" role="tablist" aria-label="Know the water, the dock and the waterfront"><button class="know-tab active" role="tab" id="tab-water" aria-controls="water" aria-selected="true" data-know="water"><span class="n">1</span>Know the water</button><button class="know-tab" role="tab" id="tab-dock" aria-controls="dock" aria-selected="false" data-know="dock"><span class="n">2</span>Know the dock</button><button class="know-tab" role="tab" id="tab-waterfront" aria-controls="waterfront" aria-selected="false" data-know="waterfront"><span class="n">3</span>Know the waterfront</button></div>
+  </div>
+<div class="promise know-panel active" id="water" role="tabpanel" aria-labelledby="tab-water">
   <div class="promise-copy">
-    <h2 class="eyebrow">1 / Know the water</h2>
     <p class="display">Your limits. Your words.</p>
     <p>Passage View plans your run on the chart and reads the forecast along it, one stretch at a time, for the minute you will be there. What makes it yours is how it grades the water. Your boat sets the first limits by its length: the wave height a boat that size can handle comfortably, and how the spacing of the waves meets it at your speed. Then you set yours once, in Captain's Call: average cruising speed, and the wind and seas you are happy in. Every stretch is read against those numbers and said in three words.</p>
     <div class="words">
@@ -380,11 +398,9 @@ form>.button{margin-top:14px}
     </div>
     <figcaption>1 / Captain's Call, your limits, set once</figcaption>
   </figure>
-</section>
-
-<section class="promise reverse shell" id="dock">
+</div>
+<div class="promise know-panel" id="dock" role="tabpanel" aria-labelledby="tab-dock" hidden>
   <div class="promise-copy">
-    <h2 class="eyebrow">2 / Know the dock</h2>
     <p class="display">Real-time availability at docks and moorings, and live fuel prices.</p>
     <p>Every way to stop in the harbor you are heading to, with what is open right now.</p>
     <ul class="features">
@@ -403,11 +419,9 @@ form>.button{margin-top:14px}
     </div>
     <figcaption>2 / Perrotti Park drawn from the satellite, and the Newport mooring field ball by ball</figcaption>
   </figure>
-</section>
-
-<section class="promise shell" id="waterfront">
+</div>
+<div class="promise know-panel" id="waterfront" role="tabpanel" aria-labelledby="tab-waterfront" hidden>
   <div class="promise-copy">
-    <h2 class="eyebrow">3 / Know the waterfront</h2>
     <p class="display">Dinner, and the walk to it.</p>
     <p>Restaurants with their own dock or a short walk from a public one. Beaches, shops and things to do on a chart that is nautical on the water and a street map ashore.</p>
     <ul class="features">
@@ -423,6 +437,7 @@ form>.button{margin-top:14px}
     </div>
     <figcaption>3 / Eat in Newport, and the waterfront on the hybrid chart. Restaurant names and readings are examples, not real places.</figcaption>
   </figure>
+</div>
 </section>
 
 <section class="sources" id="how">
@@ -535,6 +550,22 @@ form>.button{margin-top:14px}
   });
   box.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+
+(()=>{
+  const tabs=[...document.querySelectorAll('.know-tab')];
+  const panels=[...document.querySelectorAll('.know-panel')];
+  if(!tabs.length) return;
+  const show=(k,scroll)=>{
+    tabs.forEach(t=>{const on=t.dataset.know===k;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(p=>{const on=p.id===k;p.classList.toggle('active',on);p.hidden=!on;});
+    if(scroll){document.getElementById('know').scrollIntoView({behavior:'smooth',block:'start'});}
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.know,false)));
+  const fromHash=()=>{const k=location.hash.replace('#','');if(['water','dock','waterfront'].includes(k)){show(k,true);}};
+  window.addEventListener('hashchange',fromHash);
+  document.querySelectorAll('a[href="#water"],a[href="#dock"],a[href="#waterfront"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));fromHash();}));
+  fromHash();
 })();
 </script>
 </body>
