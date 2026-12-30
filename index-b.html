@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portside - Smart trip planning for boaters (B)</title>
+<meta name="description" content="Portside is the free boating app for iPhone and Android. The forecast for the minute you will be on each stretch of water, live availability at docks and moorings, live fuel prices, and the places worth going along the waterfront.">
+<meta property="og:title" content="Portside - Know the water. Know the dock. Know the waterfront.">
+<meta property="og:description" content="The free boating app with the forecast that moves with you, live dock and mooring availability, live fuel prices, and the waterfront as a boater sees it.">
+<meta property="og:image" content="https://portside.boats/assets/shot-dock-perrotti.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Manrope:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2238;--navy2:#152D4C;--teal:#55CED7;--paper:#F7F8F6;--ink:#10283E;--muted:#445B6A;--line:#D2DFE0;--sea:#07666F;--mono:"IBM Plex Mono",Menlo,monospace;--display:Archivo,Helvetica,Arial,sans-serif;--wordmark:Manrope,Archivo,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--display);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #138895;outline-offset:4px}
+.hero :focus-visible,.masthead :focus-visible,.request-panel :focus-visible{outline-color:var(--teal)}
+.shell{width:min(1160px,calc(100% - 80px));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{scroll-margin-top:12px}
+
+/* header and lockup */
+.masthead,.hero{background:var(--navy);color:#fff}
+.masthead{border-bottom:1px solid #31465B}
+.header-inner{display:flex;align-items:center;gap:30px;min-height:76px}
+.lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff}
+.lockup svg{width:40px;height:31px;flex:none}
+.lockup .word{font:800 22px/1 var(--wordmark);letter-spacing:.06em}
+.lockup .word b{font-weight:800;color:var(--teal)}
+.header-inner nav{margin-left:auto;display:flex;gap:27px}
+.header-inner nav a,.footer a,.contact{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.header-inner nav a{color:#E0E9F0;text-decoration:none}
+.header-inner nav a:hover,.contact:hover{color:var(--teal)}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:9px 18px;border:1px solid transparent;border-radius:7px;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.35}
+.primary{background:var(--teal);color:var(--navy)}
+.primary:hover{background:#92E4E9}
+.secondary{background:transparent;border-color:#658097;color:#fff}
+.secondary:hover{background:#243E56}
+
+/* hero tour */
+.hero{background:radial-gradient(ellipse at 76% 62%,#173956 0%,var(--navy) 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:42px;padding-block:52px 60px}
+.eyebrow,.hero-note,figcaption,.chart-label{font:500 13.5px/1.4 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+.hero .eyebrow,.request .eyebrow{color:var(--teal)}
+.hero-kicker{font:600 14px/1.4 var(--mono);color:var(--teal);margin:0 0 18px;letter-spacing:.14em;text-transform:uppercase}
+.hero-kicker+#hero-story h1{margin-top:0}
+.beacon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:10px;box-shadow:0 0 0 4px #55CED723;vertical-align:2px}
+h1{margin:14px 0 10px;font-size:clamp(50px,6.3vw,88px);font-weight:800;letter-spacing:-.05em;line-height:.99}
+h1 em{display:block;color:var(--teal);font-style:normal}
+.hero-subhead{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.2;color:#EDF7F8;margin:30px 0 8px}
+.intro{font-size:18px;max-width:44ch;color:#D7E5ED;min-height:3lh}
+#hero-story{transition:opacity .45s ease}
+#hero-story.fade{opacity:.15}
+.tour{margin-top:18px}
+.tour-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#BBCBD6;font-size:14px}
+.tour-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 6px;background:none;border:0;color:#E3F2F5;font-size:14px;font-weight:700;white-space:nowrap}
+.tour-toggle:hover{color:var(--teal)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stages button{display:grid;align-content:center;justify-items:start;gap:3px;min-height:64px;padding:6px 10px;border:1px solid #40576A;border-radius:6px;background:#152A40;color:#BAC9D3;font-size:14px;font-weight:600;line-height:1.18;text-align:left}
+.stages button span{font:500 12px var(--mono);color:#A5BCCB}
+.stages button:hover{background:#24435D;color:#fff}
+.stages button[aria-pressed="true"]{background:#1C444F;border-color:var(--teal);color:#ECFCFD}
+.stages button[aria-pressed="true"] span{color:var(--teal)}
+.tour-progress{height:2px;margin-top:8px;background:#40576A;overflow:hidden;border-radius:2px}
+.tour-progress div{height:100%;background:var(--teal);transform-origin:left;transform:scaleX(0)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-note{color:#B6CBD9;letter-spacing:.035em;margin-top:22px}
+.hero-note span{color:var(--teal);padding-inline:3px}
+.hero-preview{border:1px solid #40617A;border-radius:14px;background:var(--navy2);overflow:hidden;min-width:0}
+.chart{position:relative;display:grid;place-items:center;min-height:470px;background:radial-gradient(ellipse at center,#214B68,#142D47)}
+.chart-art{position:absolute;inset:0;width:100%;height:100%}
+.chart-label{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;gap:8px;color:#BCE9EC;font-size:12px}
+.device{position:relative;border:5px solid #101820;border-radius:27px;overflow:hidden;background:#152D4C;aspect-ratio:1206/2622;box-shadow:0 16px 29px -13px #071C35A3;min-width:0}
+.device img{width:100%;height:100%;object-fit:cover}
+.device.scrolls img{height:auto;object-fit:fill;animation:phoneScroll 11s ease-in-out infinite alternate;animation-delay:1.5s}
+/* One trip, start to finish: the proof after the promise. Four phones on a timeline. */
+.trip{padding-block:64px 56px;border-bottom:1px solid var(--line)}
+.trip-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:34px}
+.trip-head h2{margin:10px 0 0;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.trip-head p{margin:0;color:var(--muted);max-width:50ch}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px)}
+.timeline::before{content:"";position:absolute;left:4%;right:4%;top:11px;height:2px;background:linear-gradient(90deg,var(--line),var(--sea),var(--line))}
+.stop{position:relative;padding-top:34px}
+.stop::before{content:"";position:absolute;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--sea)}
+.stop .device{width:min(100%,215px);margin-inline:auto}
+.stop .when{font:600 12.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--sea);text-align:center;margin:0 0 12px}
+.stop h3{margin:14px 0 4px;font-size:17px;letter-spacing:-.02em;text-align:center}
+.stop p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;text-align:center}
+@media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.timeline::before{display:none}.stop::before{display:none}.stop{padding-top:0}}
+/* The fifth stop is the place itself: the photo, wide, after the four phones. */
+.arrived{margin-top:38px;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--navy);min-height:300px;aspect-ratio:21/9}
+.arrived img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.arrived .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;background:linear-gradient(180deg,transparent,#07131Fcc);color:#fff}
+.arrived .cap .when{color:var(--teal);text-align:left;margin:0 0 6px}
+.arrived .cap h3{margin:0 0 4px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;text-align:left}
+.arrived .cap p{margin:0;color:#D1E1EB;text-align:left;font-size:15px}
+.arrived.waiting{display:none}
+@media(max-width:860px){.arrived{aspect-ratio:4/3}}
+/* ── The hero card, assembling in three beats (Figma Make, 28 Dec 2026) ── */
+.hero-stage{min-width:0;justify-self:end;width:100%;max-width:560px}
+.hcard{margin:0;overflow:hidden;border:1px solid #E3E7EA;border-radius:16px;background:#fff;color:#0B2E4E;box-shadow:0 18px 48px #06152161;font:400 14px/1.45 Inter,var(--display),sans-serif;min-height:462px;display:flex;flex-direction:column}
+.hphoto{position:relative;display:grid;align-items:end;min-height:clamp(152px,20vw,218px);overflow:hidden;background:linear-gradient(155deg,#416883,#0B2E4E);color:#fff}
+.hphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hphoto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#041B33F2 100%)}
+.hlabel{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px}
+.hlabel h2{margin:0;font-size:clamp(26px,3vw,37px);line-height:1.06;letter-spacing:-.045em;font-weight:800;text-shadow:0 1px 2px #041B33,0 2px 14px #041B33CC}
+.hlabel p{margin:0;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #041B33,0 2px 10px #041B33CC}
+.hstar{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff96;border-radius:50%;background:#0B2E4EDB}
+.hstar svg{width:19px;height:19px}
+.hbody{display:grid;gap:12px;padding:16px;flex:1;align-content:start}
+.hreadings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;overflow:hidden;border-radius:10px}
+.hread{min-width:0;padding:10px 14px;background:#D6F1E5}
+.hread.filling{background:#FFEDA8}
+.hlive{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#FFF7D6;border:1px solid #E4CF7A;color:#0B2E4E}
+.hread h3{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;font-weight:750}
+.hread h3 svg{width:18px;height:18px;color:#076B71;flex:none}
+.hread p{margin:0}
+.htime{margin-top:4px!important;color:#275366}
+.hval{font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+.hnote{margin-top:3px!important;color:#224A5C;line-height:1.3}
+.hcounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+.hcounts li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border:1px solid #E3E7EA;border-radius:7px;background:#FBFBF9;color:#086A77;font-weight:600;font-size:13px}
+.hcounts strong{color:#0B2E4E;font-size:15px}
+.hplan{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #0B2E4E;border-radius:8px;background:#fff;font-weight:750}
+/* the caption that explains the piece that just landed: reads where the eye already is */
+.hcap{margin:0;font-size:17px;line-height:1.45;font-weight:500;color:#0B2E4E;opacity:0;transform:translateY(6px);transition:opacity .5s ease-out .55s,transform .5s ease-out .55s}
+.hcap-wrap{min-height:92px}
+.hero-stage[data-beat="0"] #hcap,.hero-stage[data-beat="1"] #hcap{opacity:1;transform:none}
+.hero-stage[data-beat="2"] .hcap-wrap{display:none}
+.hpills{display:flex;gap:6px;margin:10px 0 0;opacity:0;transition:opacity .5s ease-out 1.1s}
+.hpills span{padding:5px 12px;border-radius:999px;font-weight:700;font-size:13.5px;color:#0B2E4E}
+.hpills .settled{background:#D6F1E5}.hpills .lively{background:#FFEDA8}.hpills .rough{background:#FFD0C8}
+.hero-stage[data-beat="0"] .hpills{opacity:1}
+.hero-stage[data-beat="1"] .hpills{display:none}
+.hplan-slot{position:relative;min-height:52px}
+.hplan-slot .hplan{position:absolute;inset:0;opacity:0;transition:opacity .5s ease-out}
+.hplan-slot .hcap-final{min-height:0;padding:2px;transition-delay:.9s;font-size:16px}
+.hero-stage[data-beat="2"] .hcap-final{opacity:1;transform:none}
+.hero-stage[data-beat="2"].swapped .hcap-final{opacity:0;transition-delay:0s}
+.hero-stage[data-beat="2"].swapped .hplan{opacity:1;transition-delay:.35s}
+@media(prefers-reduced-motion:reduce){.hcap{transition:none}.hero-stage .hcap-final{display:none}.hplan-slot .hplan{opacity:1!important}}
+/* reveals: each piece has the beat it belongs to; before that beat it is hidden, at it it rises in */
+.hcard [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .5s ease-out,transform .55s ease-out}
+.hcard .hphoto[data-reveal]{transform:translateY(-10px)}
+.hero-stage[data-beat="0"] [data-reveal="0"],.hero-stage[data-beat="1"] [data-reveal="0"],.hero-stage[data-beat="1"] [data-reveal="1"],.hero-stage[data-beat="2"] [data-reveal]{opacity:1;transform:none}
+.hero-stage[data-beat="2"] .hcounts{transition-delay:.35s}.hero-stage[data-beat="2"] .hplan{transition-delay:.5s}
+.hero-stage[data-beat="2"] .hphoto::after{content:"";position:absolute;inset:0;background:#fff;animation:photoIn .7s ease-out forwards}
+@keyframes photoIn{from{opacity:1}to{opacity:0}}
+.hero-stage .screen-caption{border:1px solid #40617A;border-radius:0 0 14px 14px;margin-top:-1px;border-top:0}
+@media(prefers-reduced-motion:reduce){.hcard [data-reveal]{opacity:1!important;transform:none!important;transition:none}.hero-stage .hphoto::after{display:none}}
+@media(max-width:720px){.hero-stage{justify-self:start}.hcard{min-height:0}}
+/* B: the three words as pills in the water section, and a showcase that waits for its picture */
+.words{display:flex;gap:8px;margin:14px 0 6px}
+.words .w{padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:#0B2E4E}
+.words .settled{background:#D6F1E5}.words .lively{background:#FFEDA8}.words .rough{background:#FFD0C8}
+.showcase.pending .devices,.showcase.pending img{display:none}.showcase.pending figcaption{border:0}
+.photo-show{padding:0;overflow:hidden}.photo-show img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px 16px 0 0}
+/* Click a phone to see it full size. Esc or a click anywhere closes it. */
+.devices .device{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#07131Fd9;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:calc(100vh - 48px);max-width:calc(100vw - 48px);width:auto;height:auto;border-radius:28px;border:6px solid #101820;box-shadow:0 30px 60px -20px #000}
+.lightbox figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#D1E1EB;border:0}
+@media(prefers-reduced-motion:no-preference){.lightbox img{animation:lbIn .18s ease-out}}
+@keyframes lbIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes phoneScroll{0%,18%{transform:translateY(0)}82%,100%{transform:translateY(-27.6%)}}
+@media(prefers-reduced-motion:reduce){.device.scrolls img{animation:none}}
+.hero-device{width:186px;border-color:#070F19;box-shadow:0 13px 32px #071524BD}
+.hero-device img{transition:opacity .6s ease}
+.hero-device img.fade{opacity:0}
+.screen-caption{min-height:46px;padding:12px 16px;background:#10283E;border-top:1px solid #40617A;color:#C7DCE7;font:500 13px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+
+/* promises */
+.promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
+.promise:last-of-type{border-bottom:0}
+.promise-copy>p:not(.display){color:var(--muted)}
+.display{font-size:clamp(33px,4vw,52px);font-weight:800;line-height:1.04;letter-spacing:-.04em;margin:12px 0 16px;text-wrap:balance;color:var(--ink)}
+.promise-copy .display{max-width:15ch}
+.features{padding:0;list-style:none;margin:20px 0 0;color:var(--muted)}
+.features li{position:relative;padding-left:17px;margin-bottom:12px}
+.features li::before{content:"";position:absolute;left:0;top:.61em;width:6px;height:6px;border-radius:50%;background:#168B96}
+.features strong{color:var(--ink)}
+.promise-copy .fine{margin-top:17px;font:400 13.5px/1.55 var(--mono)}
+.reverse .showcase{grid-column:1;grid-row:1}
+.showcase{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#E9F2F2}
+.devices{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,22px);padding:28px 20px 25px;background:radial-gradient(ellipse at 55% 45%,#F7FBFA 3%,transparent 72%),repeating-linear-gradient(0deg,transparent 0 31px,#CBDEDE 32px),repeating-linear-gradient(90deg,#E9F2F2 0 31px,#CBDEDE 32px)}
+.devices .device{width:min(46%,215px)}
+.devices .device:nth-child(2){margin-top:30px}
+.devices.single .device{width:min(66%,230px)}
+figcaption{border-top:1px solid var(--line);padding:10px 14px;color:#365666}
+
+/* sources */
+.rethink{padding:62px 0;border-top:1px solid var(--line)}
+.rethink-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 32px;margin-top:28px}
+.rethink-grid article svg{width:30px;height:30px;color:var(--teal);margin-bottom:12px}
+.rethink-grid h3{font-size:18px;margin:0 0 6px}
+.rethink-grid p{font-size:15px;margin:0}
+@media(max-width:860px){.rethink-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.rethink-grid{grid-template-columns:1fr;gap:22px}}
+.footer .credits{flex-basis:100%;font-size:13px;color:var(--muted);margin:14px 0 0}.footer .credits a{color:inherit;text-decoration:underline}
+.sources{background:#E7F0EF;padding:62px 0}
+.sources .display{margin-bottom:10px}
+.sources p:not(.eyebrow){color:var(--muted);max-width:66ch}
+.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.source-grid article{padding:18px 20px;border-radius:9px;border:1px solid var(--line);background:#FCFDFC}
+.source-grid h3{font-size:18px;margin-bottom:4px}
+.source-grid p{font-size:15px}
+.sources .film{margin:26px 0 8px}.sources .film video,.sources .film img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--navy)}.sources .film figcaption{font-size:14px;color:var(--muted,#5B6B76);margin-top:10px}
+.sources .captain{border-left:3px solid #278F98;padding-left:14px;font-weight:600;color:var(--ink)}
+
+/* request */
+.request{padding-block:62px}
+.request-panel{display:grid;grid-template-columns:1fr;gap:0;background:var(--navy);border-radius:13px;color:#fff;padding:clamp(24px,5vw,56px)}
+.request-panel .display{color:#fff}
+.request-panel p:not(.eyebrow,.display){color:#D1E1EB}
+.request-panel .contact{margin-top:12px;color:var(--teal);text-underline-offset:4px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.form-grid label{display:grid;align-content:start;gap:4px;font-size:14px;font-weight:600}
+.form-grid small{font-size:14px;font-weight:400;display:inline}
+.form-grid .wide{grid-column:1/-1}
+input,textarea{width:100%;min-height:44px;color:var(--ink);background:#fff;border:1px solid #ADC1D0;border-radius:6px;padding:8px 10px;font-size:16px;font-weight:400}
+input::placeholder,textarea::placeholder{color:#526371}
+textarea{resize:vertical}
+form>.button{margin-top:14px}
+.form-note,.form-result{font-size:14px;margin-top:8px;color:#D1E1EB}
+.form-result{border-top:1px solid #658097;padding-top:9px}
+.form-result pre{white-space:pre-wrap;font:13px var(--mono);background:#fff;color:var(--ink);border-radius:8px;padding:10px;margin:10px 0}
+.form-result .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding-block:16px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.footer div{display:flex;align-items:center;gap:12px}
+.footer img{width:34px;height:auto}
+.footer a{color:var(--sea);text-underline-offset:4px}
+
+@media(max-width:940px){.shell{width:calc(100% - 48px)}.hero-grid{gap:25px}.header-inner{gap:17px}.header-inner nav{gap:16px}.footer,.footer div{align-items:flex-start}.footer{flex-direction:column;gap:4px}}
+@media(max-width:720px){.shell{width:calc(100% - 36px)}.header-inner{flex-wrap:wrap;justify-content:space-between;gap:0;min-height:auto;padding-top:10px}.header-inner nav{order:1;margin:2px 0 0;width:100%;justify-content:space-between;gap:6px}.hero-grid,.promise,.request-panel{grid-template-columns:1fr}.hero-grid{padding-block:35px 28px}.chart{min-height:420px}.hero-device{width:160px}.promise{padding-block:40px;gap:26px}.reverse .showcase{grid-column:auto;grid-row:auto}.sources,.request{padding-block:38px}.source-grid{grid-template-columns:1fr;gap:9px}.request-panel{gap:25px}}
+@media(max-width:400px){.form-grid{grid-template-columns:1fr}.header-inner nav{flex-wrap:wrap;justify-content:flex-start;column-gap:14px}.devices .device{border-radius:20px}.stages button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hero-story,.hero-device img{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="masthead">
+  <div class="shell header-inner">
+    <a class="lockup" href="#top" aria-label="Portside home">
+      <svg viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#fff" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#fff" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg>
+      <span class="word">PORT<b>SIDE</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#water">Know the water</a>
+      <a href="#dock">Know the dock</a>
+      <a href="#waterfront">Know the waterfront</a>
+    </nav>
+    <a class="button primary" href="#get-portside">Get Portside</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-label="Meet Portside">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">Smart trip planning for boaters</p>
+      <div id="hero-story">
+        <h1>Know the <em id="hero-promise">water.</em></h1>
+        <p class="hero-subhead" id="hero-subhead">Pick a harbor on the chart.</p>
+        <p class="intro" id="hero-intro">Portside plans the run, reads the water along the way for your boat, and shows live dock availability and the waterfront ahead, so you know what the day holds before you leave.</p>
+      </div>
+      <div class="tour">
+        <div class="tour-meta"><p id="tour-hint">Watch, or tap one.</p><button type="button" class="tour-toggle" id="tour-toggle" aria-label="Pause tour"><span aria-hidden="true">Ⅱ</span> <span>Pause</span></button></div>
+        <div class="stages" role="group" aria-label="Choose one of the three">
+          <button type="button" data-stage="0" aria-pressed="true"><span>1</span> Know the water.</button>
+          <button type="button" data-stage="1" aria-pressed="false"><span>2</span> Know the dock.</button>
+          <button type="button" data-stage="2" aria-pressed="false"><span>3</span> Know the waterfront.</button>
+        </div>
+        <div class="tour-progress" aria-hidden="true"><div id="tour-progress-bar"></div></div>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="#get-portside">Get Portside</a>
+        <a class="button secondary" id="hero-details" href="#trip">See how it works</a>
+      </div>
+      <p class="hero-note">Free for boaters <span>·</span> iPhone and Android <span>·</span> Beta testing spring 2027</p>
+    </div>
+    <div class="hero-stage" id="hero-stage" data-beat="0">
+      <!-- The Newport card from the app, assembling in three beats (Figma Make, 28 Dec 2026). -->
+      <figure class="hcard" aria-label="The Newport harbor card, building up as the tour plays">
+        <div class="hphoto" data-reveal="2">
+          <img src="assets/newport-harbor-light.jpg" alt="Newport Harbor Light on its stone pier, the Pell Bridge in the haze behind it" onerror="this.style.display='none'">
+          <div class="hlabel"><h2>Newport</h2><p>12.1 nm · 49 min</p></div>
+          <span class="hstar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+        </div>
+        <div class="hbody">
+          <div class="hreadings">
+            <div class="hread" data-reveal="0">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M3 13c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M3 18c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>Water</h3>
+              <p class="htime">At 12:09 pm</p><p class="hval">settled</p><p class="hnote">Clear noon to 3 pm</p>
+            </div>
+            <div class="hread filling" data-reveal="1">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13c0 4.4 3.1 8 7 8s7-3.6 7-8M3 13h4M17 13h4"/></svg>Perrotti Park<span class="hlive">Live</span></h3>
+              <p class="htime">Now</p><p class="hval">filling</p><p class="hnote">102 ft · attendant · 2 min ago</p>
+            </div>
+          </div>
+          <div class="hcap-wrap"><p class="hcap" id="hcap" aria-live="polite"></p>
+            <p class="hpills" id="hpills" aria-label="The three words"><span class="settled">Settled</span><span class="lively">Lively</span><span class="rough">Rough</span></p></div>
+          <ul class="hcounts" data-reveal="2">
+            <li><span>Tie up</span><strong>4</strong></li><li><span>Fuel</span><strong>3</strong></li><li><span>Eat</span><strong>35</strong></li><li><span>To do</span><strong>12</strong></li>
+          </ul>
+          <div class="hplan-slot" data-reveal="2">
+            <p class="hcap hcap-final" id="hcap-final">Docks, fuel, places to eat and things to do, with how to get there by boat and the walk from the dock.</p>
+            <div class="hplan"><span aria-hidden="true">+</span> Add to Float Plan</div>
+          </div>
+        </div>
+      </figure>
+      <p class="screen-caption" id="screen-caption">Newport harbor / example readings</p>
+      <span id="preview-status" class="sr-only" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="trip shell" id="trip" aria-label="One trip, start to finish">
+  <div class="trip-head">
+    <div>
+      <p class="eyebrow">A day on the water</p>
+      <h2>One trip, start to finish.</h2>
+    </div>
+    <p>The three things Portside knows, in the order a day actually happens. Every screen here is the app, on one evening run. Tap any phone to see it full size.</p>
+  </div>
+  <div class="timeline">
+    <article class="stop">
+      <p class="when">Before you leave</p>
+      <div class="devices single" style="padding:0;background:none"><div class="device scrolls"><img src="assets/shot-where-to-scroll.jpg" alt="Where To: the harbors you can reach today ranked by the water on the way, dock space when you get there and what is ashore, with Bristol settled at 9:17 pm, dock open, 7.8 nm and 27 minutes away"></div></div>
+      <h3>Pick a harbor, or a thing to do</h3>
+      <p>Where To ranks the harbors you can reach today by the water on the way, dock space when you get there and what is ashore.</p>
+    </article>
+    <article class="stop">
+      <p class="when">Underway</p>
+      <div class="devices single" style="padding:0;background:none"><div class="device"><img src="assets/shot-passage-view.jpg" alt="Passage View: the run graded stretch by stretch for the minute you will be on each one, settled there and back"></div></div>
+      <h3>Every stretch, for the minute you are on it</h3>
+      <p>Passage View reads the forecast along the run against your boat and says it in your terms: settled, lively or rough.</p>
+    </article>
+    <article class="stop">
+      <p class="when">Alerts</p>
+      <div class="devices single" style="padding:0;background:none"><div class="device"><img src="assets/shot-changes.jpg" alt="The trip card at Newport: the forecast changed since you left, Perrotti Park 102 feet open from the dock attendant 2 minutes ago, Check in at Perrotti Park"></div></div>
+      <h3>Told when something changes</h3>
+      <p>If the forecast moves on your route, a warning is issued for water you will cross, or your dock fills, the trip card says what changed and where.</p>
+    </article>
+    <article class="stop">
+      <p class="when">Arriving and tied up</p>
+      <div class="devices single" style="padding:0;background:none"><div class="device"><img src="assets/shot-pay.jpg" alt="Pay for dockage: the attendant accepted your request, 27 ft for 2 hours at the dock's own rate, $27.00 with Portside Pay, payments by Square"></div></div>
+      <h3>Check in and pay from the helm</h3>
+      <p>A live reading at your dock as you arrive. Request the space, the attendant accepts, and you pay the dock's own rate with Portside Pay. Fuel too, at the pump. Then the walk to dinner.</p>
+    </article>
+  </div>
+</section>
+
+<section class="promise shell" id="water">
+  <div class="promise-copy">
+    <h2 class="eyebrow">1 / Know the water</h2>
+    <p class="display">Your limits. Your words.</p>
+    <p>Passage View plans your run on the chart and reads the forecast along it, one stretch at a time, for the minute you will be there. What makes it yours is how it grades the water. Your boat sets the first limits, by its length. Then you set yours once, in Captain's Call: average cruising speed, and the wind and seas you are happy in. Every stretch is read against those numbers and said in three words.</p>
+    <div class="words">
+      <span class="w settled">Settled</span><span class="w lively">Lively</span><span class="w rough">Rough</span>
+    </div>
+    <ul class="features">
+      <li><strong>Read by the minute.</strong> Wave height, period and direction come from NECOFS, the UMass Dartmouth ocean model, hour by hour across the bay. Wind and sky from the National Weather Service. Portside reads them for the minute you will be on each stretch, against your boat, and works out how steep the sea is and how often the waves will meet you at your speed.</li>
+    </ul>
+    <p class="fine">The call to go is always the captain's.</p>
+  </div>
+  <figure class="showcase">
+    <div class="devices single">
+      <div class="device"><img src="assets/shot-captains-call.jpg" alt="Captain's Call: wind you are happy in set to 20 knots, seas you are happy in set to 2 feet, with Save my settings, used for every trip until you change them"></div>
+    </div>
+    <figcaption>1 / Captain's Call, your limits, set once</figcaption>
+  </figure>
+</section>
+
+<section class="promise reverse shell" id="dock">
+  <div class="promise-copy">
+    <h2 class="eyebrow">2 / Know the dock</h2>
+    <p class="display">Real-time availability at docks and moorings, and live fuel prices.</p>
+    <p>Every way to stop in the harbor you are heading to, with what is open right now.</p>
+    <ul class="features">
+      <li><strong>Docks.</strong> How many feet are open right now. Watch the dock, or reserve the space from the helm where the dock offers it. At a first come first served dock Portside works with the dock's own rules: as you arrive you request the space and your boat details are sent to the attendant, and when the attendant accepts, you pay with one tap in Portside Pay. Tip and extend your stay from the app.</li>
+      <li><strong>Moorings.</strong> The field drawn ball by ball, open and taken. Book by the hour or for the night, then summon the launch from the app. It sends your ball number and your position to the launch operator, no radio call.</li>
+      <li><strong>Anchorages.</strong> Where to drop the hook, what is known about the bottom, and the dinghy landing ashore.</li>
+      <li><strong>Live fuel prices.</strong> At the fuel docks along your route, from the pump through Portside Pay, the attendant, or a boater who just filled up, each stamped with its source and time.</li>
+      <li><strong>Pay with Portside Pay.</strong> Dockage, moorings and fuel, at the harbor's own rate, one tap from the helm. Tips and digital receipts.</li>
+    </ul>
+    <p class="fine">Every dock card carries the dock's own information: rate, time limit, size limit, first come first served or by request, hours and contact. HarborFlo is the inventor of the dock and mooring occupancy sensors behind the live readings, patent pending. They connect to the HarborFlo Network and report over LoRaWAN, with the dock attendant's console and HarborHelper reports from boaters filling in the rest. The network is being installed across Narragansett Bay as the pilot.</p>
+  </div>
+  <figure class="showcase">
+    <div class="devices">
+      <div class="device"><img src="assets/shot-dock-perrotti.jpg" alt="Perrotti Park dock card: 122 feet open, attendant 4 minutes ago, the dock traced from the satellite photo with the open gaps in feet and which ones fit a 27 foot boat"></div>
+      <div class="device"><img src="assets/shot-moorings.jpg" alt="City of Newport Moorings on the chart: twenty numbered balls, open ones ringed in aqua, taken ones navy, N-14 yours with an anchor, 6 of 20 open from the harbormaster 4 minutes ago, $30 for 4 hours, $65 a night, launch to Ann Street Pier, and Request launch"></div>
+    </div>
+    <figcaption>2 / Perrotti Park drawn from the satellite, and the Newport mooring field ball by ball</figcaption>
+  </figure>
+</section>
+
+<section class="promise shell" id="waterfront">
+  <div class="promise-copy">
+    <h2 class="eyebrow">3 / Know the waterfront</h2>
+    <p class="display">Dinner, and the walk to it.</p>
+    <p>Restaurants with their own dock or a short walk from a public one. Beaches, shops and things to do on a chart that is nautical on the water and a street map ashore.</p>
+    <ul class="features">
+      <li><strong>Dock and dine.</strong> HarborFlo is building the largest dock and dine directory there is, each restaurant checked for its dock rules and the walk from the nearest public dock. A table and a dock space, booked together where the restaurant offers it.</li>
+      <li><strong>Menus, reviews, a table.</strong> Ratings and reviews from Yelp. Where a restaurant takes bookings on OpenTable, Resy or Toast, Portside links to its page today, and HarborFlo is in conversations with all three about booking directly from the app.</li>
+      <li><strong>Hybrid chart.</strong> Buoys and depths on the water, streets and places on land, in one view.</li>
+    </ul>
+  </div>
+  <figure class="showcase">
+    <div class="devices">
+      <div class="device"><img src="assets/shot-eat-newport.jpg" alt="Eat in Newport: Harbor Lane Oyster House a 2 minute walk from Ann St. Pier with table times, The Boathouse Grill and Pelican Point Raw Bar with their own docks and a dock space plus table"></div>
+      <div class="device"><img src="assets/shot-discover-map.jpg" alt="Discover map of Newport Harbor: docks, moorings, fuel, dine, treats, spots and shops on the chart, with the Float Plan ready to start"></div>
+    </div>
+    <figcaption>3 / Eat in Newport, and the waterfront on the hybrid chart. Restaurant names and readings are examples, not real places.</figcaption>
+  </figure>
+</section>
+
+<section class="sources" id="how">
+  <div class="shell">
+    <p class="eyebrow">4 / Source and time</p>
+    <h2 class="display">How Portside knows</h2>
+    <p>Every reading in the app, availability or price, is labeled with where it came from and when. Open means somebody or something confirmed it.</p>
+    <figure class="film">
+      <video autoplay muted loop playsinline poster="assets/harbor-poster.jpg" aria-label="Newport Harbor coming online: sensors on the docks and moorings, open and taken readouts along the dock faces, a gateway on shore, a fuel dock and an attendant console">
+        <source src="assets/harbor-connected.mp4" type="video/mp4">
+        <img src="assets/harbor-poster.jpg" alt="Newport Harbor with sensors on the docks and moorings, open and taken readouts along the dock faces, a gateway on shore and an attendant console">
+      </video>
+      <figcaption>Drawn over a photograph of Newport Harbor. The green and red readouts are what the sensors report, shown here so you can see them. Nothing lights up on the real dock.</figcaption>
+    </figure>
+    <div class="source-grid">
+      <article><h3>Sensor</h3><p>Read by the dock. A small occupancy sensor on the dock face, or a tilt sensor on the mooring ball, reports a boat there or not, with the minute it was read. It reports over a LoRaWAN connection HarborFlo is building throughout the bay.</p></article>
+      <article><h3>Attendant</h3><p>Confirmed by a person. At attended docks the attendant's console is the source.</p></article>
+      <article><h3>QR check in</h3><p>A sign at the dock. Scan it when you tie up and Portside marks the space taken. It uses a temporary location permission, the way a fitness tracker does on a run, so when your boat leaves the dock the space goes back to open.</p></article>
+      <article><h3>HarborHelper</h3><p>Reported by a boater who was just there, Waze style. Room at the dock, the price at the pump. Shown as a report with its time.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="rethink" id="rethink">
+  <div class="shell">
+    <p class="eyebrow">5 / The rethink from the helm</p>
+    <h2 class="display">What only Portside does.</h2>
+    <div class="rethink-grid">
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><circle cx="12" cy="9" r="2"/><path d="M7.8 13.2a6 6 0 0 1 0-8.4"/><path d="M16.2 4.8a6 6 0 0 1 0 8.4"/><path d="M5 16a10 10 0 0 1 0-14"/><path d="M19 2a10 10 0 0 1 0 14"/></svg><h3>Live docks and moorings</h3><p>HarborFlo's own occupancy sensors on the docks and mooring balls, reporting over a LoRaWAN network we build.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M6 8h7"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-3-3"/></svg><h3>Live fuel prices</h3><p>The price at the pump, from Portside Pay fill ups and HarborHelper reports, with the date reported.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><h3>Portside Pay</h3><p>One tap for the dock, the mooring or the fuel, with a tip and a digital receipt. Payments by Square or Stripe.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 4V1M12 23v-3M4 12H1M23 12h-3M6.3 6.3 4.2 4.2M19.8 19.8l-2.1-2.1M6.3 17.7l-2.1 2.1M19.8 4.2l-2.1 2.1"/></svg><h3>Your boat, your limits</h3><p>Trip planning built around comfort, not just the forecast. Every stretch of your run is graded for your boat and the wind and seas you are happy in, so you know before you leave how the ride will feel.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><h3>Alerts that matter</h3><p>A small craft advisory on your water. Passage View changing against your limits while you are out. A dock you are watching opening up or filling.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4"/></svg><h3>Sips your battery</h3><p>Passage View is watched from our servers, checked every few minutes. Runs in the background and only alerts you when something changes.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v8a3 3 0 0 0 6 0V2"/><path d="M8 2v20"/><path d="M17 2c-2 2-3 5-3 8h3v12"/></svg><h3>Dock and dine</h3><p>A directory built restaurant by restaurant, with the dock, the walk, menus and reviews, and a link to the table.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><h3>Where boating apps thin out</h3><p>Beaches, shops and things to do once you are tied up. Curated local destinations, not databases.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><h3>A boater's chart</h3><p>Nautical on the water, streets ashore, and the things boaters care about highlighted.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="request shell" id="get-portside">
+  <div class="request-panel">
+    <div>
+      <p class="eyebrow">6 / Get Portside</p>
+      <h2 class="display">Free for boaters.<br>iPhone and Android.</h2>
+      <p>Beta testing spring 2027.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="shell footer">
+  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside developed by HarborFlo LLC, Lincoln, Rhode Island. Portside is a trademark of HarborFlo LLC. Patents pending. Screens shown are from the app in development with example readings. Features and availability may change before release.</p></div>
+  <a href="https://harborflo.com">Run a dock, mooring field or restaurant? harborflo.com</a>
+  <p class="credits">Wave forecasts: NECOFS, UMass Dartmouth, made accessible by <a href="https://www.maracoos.org">MARACOOS</a>. More ocean data at <a href="https://oceansmap.maracoos.org">MARACOOS OceansMap</a> and the <a href="https://mariners.neracoos.org">NERACOOS Mariners Dashboard</a>. Wind and sky: National Weather Service.</p>
+</footer>
+
+<script>
+(()=>{
+  const stages=[
+    {word:'water.',note:'Portside plots your route on the chart and reads the forecast along it: every stretch for the minute you will be on it, against your boat limits tied to your preferences in wind and waves.',pills:true,sub:'The forecast moves with you.',intro:'Wind, sky and sea state for the minute you will be on each stretch of water, read against your boat.',img:'assets/shot-passage-view.jpg',alt:'Passage View for a run to Bristol: settled there and back, each leg with wind, sea and a time',cap:'Passage View, tuned for your boat',href:'#water'},
+    {word:'dock.',note:'Live dock status from the attendant, a dock sensor, or a boater who was just there. HarborFlo Network sensors on town docks, wharves, restaurant docks, fuel docks and mooring fields. Patent pending.',sub:'Open or full, before you leave.',intro:'Live availability at docks and moorings, and live fuel prices from the pump, the attendant or a boater who was just there.',img:'assets/shot-dock-perrotti.jpg',alt:'Perrotti Park dock card: 122 feet open, attendant 4 minutes ago, the dock traced from the satellite with open gaps and taken spaces to scale',cap:'Live availability at a connected dock',href:'#dock'},
+    {word:'waterfront.',sub:'Where to go, made for boaters.',intro:'Anything worth seeing or doing along the waterfront, with how to get there by boat and how to walk there from the dock.',img:'assets/shot-discover-map.jpg',alt:'Discover map of Newport Harbor with docks, moorings, fuel, dine, treats, spots and shops on the chart',cap:'The waterfront on the hybrid chart',href:'#waterfront'}
+  ];
+  const $=s=>document.querySelector(s);
+  const buttons=[...document.querySelectorAll('.stages button')],story=$('#hero-story'),stage=$('#hero-stage'),bar=$('#tour-progress-bar'),toggle=$('#tour-toggle'),hero=$('.hero');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR=7000,HOLD=9000;let swapT=null;let current=0,playing=!still,inView=true,timer=null,prog=null;
+  function show(n,announce){
+    if(n!==current){
+      current=n;const s=stages[n];
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
+      const swap=()=>{$('#hero-promise').textContent=s.word;stage.classList.remove('swapped');stage.dataset.beat=String(n);$('#hcap').textContent=s.note||'';clearTimeout(swapT);if(n===2)swapT=setTimeout(()=>stage.classList.add('swapped'),still?0:4200);};
+      if(still){swap();}else{story.classList.add('fade');setTimeout(()=>{swap();story.classList.remove('fade');},380);}
+    }
+    if(announce)$('#preview-status').textContent='Know the '+stages[n].word+' '+stages[n].sub;
+  }
+  function sync(){
+    clearTimeout(timer);if(prog)prog.cancel();
+    toggle.firstElementChild.textContent=playing?'Ⅱ':'▶';toggle.lastElementChild.textContent=playing?'Pause':'Play';toggle.setAttribute('aria-label',playing?'Pause tour':'Play tour');
+    $('#tour-hint').textContent=playing?'Watch, or tap one.':'Tap one, or press play.';
+    if(!playing||!inView||document.hidden)return;
+    const d=current===2?HOLD:DUR;
+    if(!still)prog=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:d,fill:'forwards'});
+    timer=setTimeout(()=>{show((current+1)%3);sync();},d);
+  }
+  buttons.forEach((b,k)=>b.addEventListener('click',()=>{playing=false;show(k,true);sync();}));
+  toggle.addEventListener('click',()=>{playing=!playing;sync();});
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window){new IntersectionObserver(([e])=>{const v=e.intersectionRatio>=.25;if(v===inView)return;inView=v;sync();},{threshold:.25}).observe(hero);}
+  $('#hcap').textContent=stages[0].note;
+  sync();
+})();
+
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot, enlarged" hidden>
+  <figure style="margin:0"><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'),img=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-cap');
+  function close(){box.classList.remove('open');box.hidden=true;img.src='';}
+  document.querySelectorAll('.devices .device img').forEach(function(el){
+    el.addEventListener('click',function(){
+      var scroller=el.closest('.scrolls');
+      img.src=el.getAttribute('src');img.alt=el.alt;cap.textContent=el.alt;
+      box.hidden=false;box.classList.add('open');
+    });
+  });
+  box.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
