@@ -1,9 +1,10 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "/",
       "has": [{ "type": "host", "value": "(www\\.)?portsideboating\\.com" }],
-      "destination": "/index-b.html"
-    }
+      "dest": "/index-b.html"
+    },
+    { "handle": "filesystem" }
   ]
 }
