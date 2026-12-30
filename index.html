@@ -21,6 +21,10 @@ img{display:block;max-width:100%}
 h1,h2,h3,p,figure{margin:0}
 a{color:inherit}
 button,input,textarea{font:inherit}
+.phone-pick .pick{display:flex;gap:10px}
+.phone-pick .pick label{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;background:#fff;border:1px solid #ADC1D0;border-radius:6px;color:var(--ink);font-weight:500;cursor:pointer}
+.phone-pick .pick label:has(input:checked){border-color:var(--teal);background:#E3F4F5}
+.phone-pick .pick input{width:auto;min-height:0;margin:0;accent-color:#0E8FA0}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #138895;outline-offset:4px}
@@ -301,7 +305,7 @@ form>.button{margin-top:14px}
         <a class="button primary" href="#get-portside">Get Portside</a>
         <a class="button secondary" id="hero-details" href="#trip">See how it works</a>
       </div>
-      <p class="hero-note">Free for boaters <span>·</span> On iPhone, by request <span>·</span> Plan a trip anywhere in the U.S.</p>
+      <p class="hero-note">Free for boaters <span>·</span> iPhone and Android, by request <span>·</span> Plan a trip anywhere in the U.S.</p>
     </div>
     <div class="hero-stage" id="hero-stage" data-beat="0">
       <!-- The Newport card from the app, assembling in three beats (Figma Make, 28 Dec 2026). -->
@@ -483,7 +487,7 @@ form>.button{margin-top:14px}
   <div class="request-panel">
     <div>
       <p class="eyebrow">6 / Get Portside</p>
-      <h2 class="display">Free, on iPhone,<br>by request.</h2>
+      <h2 class="display">Free for boaters.<br>iPhone and Android,<br>by request.</h2>
       <p>Tell us your home port and the boat you run and we will set you up. Portside is free for boaters.</p>
       <a class="contact" href="mailto:scott@harborflo.com">scott@harborflo.com</a>
     </div>
@@ -493,6 +497,7 @@ form>.button{margin-top:14px}
         <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
         <label>Home port<input id="f-port" name="port" placeholder="Marina, town or mooring field"></label>
         <label>Boat<input id="f-boat" name="boat" placeholder="Make, length, draft"></label>
+        <label class="wide phone-pick">Your phone<span class="pick" role="radiogroup" aria-label="Your phone"><label><input type="radio" name="phone" value="iPhone" checked> iPhone</label><label><input type="radio" name="phone" value="Android"> Android</label></span></label>
         <label class="wide">Anything else <small>(optional)</small><textarea id="f-notes" name="notes" rows="3" placeholder="Where you usually go, or what you want to know first"></textarea></label>
       </div>
       <button class="button primary" type="submit">Request Portside</button>
@@ -585,7 +590,8 @@ form>.button{margin-top:14px}
   form.addEventListener('submit',e=>{e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     if(!v('f-name')||!v('f-email')){done.hidden=false;done.innerHTML='Please add your name and an email so we can reply.';return;}
-    const body=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nHome port: ${v('f-port')}\nBoat: ${v('f-boat')}\n\n${v('f-notes')}`;
+    const phone=(document.querySelector('input[name="phone"]:checked')||{}).value||'';
+    const body=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nPhone: ${phone}\nHome port: ${v('f-port')}\nBoat: ${v('f-boat')}\n\n${v('f-notes')}`;
     const mail='mailto:scott@harborflo.com?subject='+encodeURIComponent('Portside request - '+v('f-name'))+'&body='+encodeURIComponent(body);
     done.hidden=false;
     done.innerHTML=`<strong>Thanks. One more tap to send it.</strong> Your request opens in your own email, addressed to scott@harborflo.com. If that does not open, copy the text and send it any way you like.<pre id="msg"></pre><div class="row"><a class="button primary" href="${mail}">Open in email</a><button type="button" class="button secondary" id="copy">Copy the text</button><span id="copied" style="font:12px var(--mono)"></span></div>`;
