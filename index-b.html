@@ -195,7 +195,7 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .know-panel.active{animation:knowIn .28s ease-out}
 @keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
-@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}}
+@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}.stages{grid-template-columns:1fr}.stages button{min-height:48px;grid-auto-flow:column;justify-content:start;gap:10px}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
