@@ -183,18 +183,19 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 /* promises */
 .know{padding-top:48px;border-bottom:1px solid var(--line)}
 .know-head{padding-bottom:6px}
-.know-tabs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.know-tab{appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 18px;font:800 clamp(18px,1.9vw,24px)/1.1 var(--display);letter-spacing:-.02em;color:var(--sea);cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .15s,border-color .15s}
-.know-tab .n{font:500 13px/1 var(--mono);color:var(--muted);padding:5px 7px;border-radius:7px;background:#EEF4F4}
-.know-tab:hover{border-color:var(--sea)}
-.know-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-.know-tab.active .n{background:rgba(255,255,255,.14);color:#CFE9EC}
+.know-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.know-tab{appearance:none;display:grid;align-content:center;justify-items:start;gap:4px;min-height:84px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:800 clamp(18px,1.9vw,24px)/1.15 var(--display);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.know-tab .n{display:block;font:500 13px/1 var(--mono);color:var(--muted);padding:0;background:none}
+.know-tab:hover{background:#F2F8F8;border-color:#9BBDC6}
+.know-tab.active{background:#E3F4F5;border-color:var(--teal);color:var(--navy)}
+.know-tab.active .n{color:#0E8FA0}
 .know-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .know .promise{border-bottom:0;padding-block:34px 64px}
 .know-panel[hidden]{display:none}
 .know-panel.active{animation:knowIn .28s ease-out}
 @keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
+@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
