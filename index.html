@@ -32,7 +32,7 @@ section{scroll-margin-top:12px}
 /* header and lockup */
 .masthead,.hero{background:var(--navy);color:#fff}
 .masthead{border-bottom:1px solid #31465B}
-.header-inner{display:flex;align-items:center;gap:30px;min-height:76px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:76px}
 .lockup{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#fff}
 .lockup svg{width:40px;height:31px;flex:none}
 .lockup .word{font:800 22px/1 var(--wordmark);letter-spacing:.06em}
@@ -99,7 +99,7 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 @media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.timeline::before{display:none}.stop::before{display:none}.stop{padding-top:0}}
 /* The fifth stop is the place itself: the photo, wide, after the four phones. */
 .arrived{margin-top:38px;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--navy);min-height:300px;aspect-ratio:21/9}
-.arrived img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.arrived img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .arrived .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 28px;background:linear-gradient(180deg,transparent,#07131Fcc);color:#fff}
 .arrived .cap .when{color:var(--teal);text-align:left;margin:0 0 6px}
 .arrived .cap h3{margin:0 0 4px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;text-align:left}
@@ -159,6 +159,12 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .hero-stage .screen-caption{border:1px solid #40617A;border-radius:0 0 14px 14px;margin-top:-1px;border-top:0}
 @media(prefers-reduced-motion:reduce){.hcard [data-reveal]{opacity:1!important;transform:none!important;transition:none}.hero-stage .hphoto::after{display:none}}
 @media(max-width:720px){.hero-stage{justify-self:start}.hcard{min-height:0}}
+/* B: the three words as pills in the water section, and a showcase that waits for its picture */
+.words{display:flex;gap:8px;margin:14px 0 6px}
+.words .w{padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:#0B2E4E}
+.words .settled{background:#D6F1E5}.words .lively{background:#FFEDA8}.words .rough{background:#FFD0C8}
+.showcase.pending .devices,.showcase.pending img{display:none}.showcase.pending figcaption{border:0}
+.photo-show{padding:0;overflow:hidden}.photo-show img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px 16px 0 0}
 /* Click a phone to see it full size. Esc or a click anywhere closes it. */
 .devices .device{cursor:zoom-in}
 .lightbox{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#07131Fd9;padding:24px;cursor:zoom-out}
@@ -175,6 +181,21 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .screen-caption{min-height:46px;padding:12px 16px;background:#10283E;border-top:1px solid #40617A;color:#C7DCE7;font:500 13px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase}
 
 /* promises */
+.know{padding-top:48px;border-bottom:1px solid var(--line)}
+.know-head{padding-bottom:6px}
+.know-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.know-tab{appearance:none;display:grid;align-content:center;justify-items:start;gap:4px;min-height:84px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:800 clamp(18px,1.9vw,24px)/1.15 var(--display);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.know-tab .n{display:block;font:500 13px/1 var(--mono);color:var(--muted);padding:0;background:none}
+.know-tab:hover{background:#F2F8F8;border-color:#9BBDC6}
+.know-tab.active{background:#E3F4F5;border-color:var(--teal);color:var(--navy)}
+.know-tab.active .n{color:#0E8FA0}
+.know-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.know .promise{border-bottom:0;padding-block:34px 64px}
+.know-panel[hidden]{display:none}
+.know-panel.active{animation:knowIn .28s ease-out}
+@keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
+@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
@@ -196,13 +217,23 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 figcaption{border-top:1px solid var(--line);padding:10px 14px;color:#365666}
 
 /* sources */
+.rethink{padding:62px 0;border-top:1px solid var(--line)}
+.rethink-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 32px;margin-top:28px}
+.rethink-grid article svg{width:30px;height:30px;color:var(--teal);margin-bottom:12px}
+.rethink-grid article .seal{display:block;width:64px;height:64px;margin:-14px 0 8px -4px}
+.rethink-grid h3{font-size:18px;margin:0 0 6px}
+.rethink-grid p{font-size:15px;margin:0}
+@media(max-width:860px){.rethink-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.rethink-grid{grid-template-columns:1fr;gap:22px}}
+.footer .credits{flex-basis:100%;font-size:13px;color:var(--muted);margin:14px 0 0}.footer .credits a{color:inherit;text-decoration:underline}
 .sources{background:#E7F0EF;padding:62px 0}
 .sources .display{margin-bottom:10px}
 .sources p:not(.eyebrow){color:var(--muted);max-width:66ch}
-.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.source-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
 .source-grid article{padding:18px 20px;border-radius:9px;border:1px solid var(--line);background:#FCFDFC}
 .source-grid h3{font-size:18px;margin-bottom:4px}
 .source-grid p{font-size:15px}
+.sources .film{margin:26px 0 8px}.sources .film video,.sources .film img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--navy)}.sources .film figcaption{font-size:14px;color:var(--muted,#5B6B76);margin-top:10px}
 .sources .captain{border-left:3px solid #278F98;padding-left:14px;font-weight:600;color:var(--ink)}
 
 /* request */
@@ -225,7 +256,7 @@ form>.button{margin-top:14px}
 .form-result .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* footer */
-.footer{border-top:1px solid var(--line);padding-block:16px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding-block:16px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
 .footer div{display:flex;align-items:center;gap:12px}
 .footer img{width:34px;height:auto}
 .footer a{color:var(--sea);text-underline-offset:4px}
@@ -243,11 +274,6 @@ form>.button{margin-top:14px}
       <svg viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#fff" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#fff" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg>
       <span class="word">PORT<b>SIDE</b></span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="#water">Know the water</a>
-      <a href="#dock">Know the dock</a>
-      <a href="#waterfront">Know the waterfront</a>
-    </nav>
     <a class="button primary" href="#get-portside">Get Portside</a>
   </div>
 </header>
@@ -307,7 +333,7 @@ form>.button{margin-top:14px}
           </div>
         </div>
       </figure>
-      <p class="screen-caption" id="screen-caption">Newport harbor / example readings</p>
+      <p class="screen-caption" id="screen-caption">Newport Harbor / example readings</p>
       <span id="preview-status" class="sr-only" role="status"></span>
     </div>
   </div>
@@ -349,59 +375,59 @@ form>.button{margin-top:14px}
   </div>
 </section>
 
-<section class="promise shell" id="water">
-  <div class="promise-copy">
-    <h2 class="eyebrow">1 / Know the water</h2>
-    <p class="display">The forecast moves with you.</p>
-    <p>Passage View reads the forecast along your route for the minute you will be on each stretch of water. Wind, gusts, wave height, period and direction, and the sky, so you know if rain reaches a stretch while you are on it.</p>
-    <ul class="features">
-      <li><strong>Captain's Call.</strong> Tell Portside your boat once, and how you like the wind and water. It reads every stretch against your settings and says it in your terms: settled, lively or rough.</li>
-      <li><strong>Plan.</strong> Pick a place, or just what you feel like doing. Portside ranks the harbors you can reach today by the water on the way, dock space when you get there, and what is ashore, and shows the clear stretches in the day.</li>
-      <li><strong>Underway.</strong> It follows your position. The water ahead is shown for the minute you will reach it, and your back-by time moves with you.</li>
-      <li><strong>Changes.</strong> If the forecast shifts on your route, or the National Weather Service issues a warning for a zone you will cross, Portside tells you. You do not have to keep checking.</li>
-    </ul>
-    <p class="fine">Wave forecast: NECOFS, UMass Dartmouth. Marine forecasts and warnings: National Weather Service. Observations: NOAA. The call to go is always the captain's.</p>
+<section class="know shell" id="know">
+  <div class="know-head">
+    <p class="eyebrow">Know Portside</p>
+    <div class="know-tabs" role="tablist" aria-label="Know the water, the dock and the waterfront"><button class="know-tab active" role="tab" id="tab-water" aria-controls="water" aria-selected="true" data-know="water"><span class="n">1</span>Know the water</button><button class="know-tab" role="tab" id="tab-dock" aria-controls="dock" aria-selected="false" data-know="dock"><span class="n">2</span>Know the dock</button><button class="know-tab" role="tab" id="tab-waterfront" aria-controls="waterfront" aria-selected="false" data-know="waterfront"><span class="n">3</span>Know the waterfront</button></div>
   </div>
-  <figure class="showcase">
-    <div class="devices">
-      <div class="device scrolls"><img src="assets/shot-where-to-scroll.jpg" alt="Where To: the harbors you can reach today ranked by the water on the way, dock space when you get there and what is ashore, with Bristol settled at 9:17 pm, dock open, 7.8 nm and 27 minutes away"></div>
-      <div class="device"><img src="assets/shot-changes-newport.jpg" alt="The trip card pulled up at Newport: Changed since you left, Off Usher Point at 10:47 pm is now Lively, was Settled E 4 knots, now SW 12 knots gusts 17, coming home unchanged, See the leg and Got it, then Perrotti Park 102 feet open from the dock attendant 2 minutes ago, and Check in at Perrotti Park"></div>
+<div class="promise know-panel active" id="water" role="tabpanel" aria-labelledby="tab-water">
+  <div class="promise-copy">
+    <p class="display">Your limits. Your words.</p>
+    <p>Passage View plans your run on the chart and reads the forecast along it, one stretch at a time, for the minute you will be there. What makes it yours is how it grades the water. Your boat sets the first limits by its length: the wave height a boat that size can handle comfortably, and how the spacing of the waves meets it at your speed. Then you set yours once, in Captain's Call: average cruising speed, and the wind and seas you are happy in. Every stretch is read against those numbers and said in three words.</p>
+    <div class="words">
+      <span class="w settled">Settled</span><span class="w lively">Lively</span><span class="w rough">Rough</span>
     </div>
-    <figcaption>1 / Where to go today, and the card when the forecast changes under you</figcaption>
-  </figure>
-</section>
-
-<section class="promise reverse shell" id="dock">
-  <div class="promise-copy">
-    <h2 class="eyebrow">2 / Know the dock</h2>
-    <p class="display">Open or full, before you leave.</p>
-    <p>Where to tie up, how long you can stay and what it costs, at docks and moorings. Live availability, and live fuel prices along your route, each stamped with where it came from and when.</p>
     <ul class="features">
-      <li><strong>Live, and labeled.</strong> Availability comes from a sensor on the dock, the attendant, or a HarborHelper report from a boater who was just there. Fuel prices come from the pump through Portside Pay, the attendant, or a HarborHelper report. Portside never shows a reading it does not have.</li>
-      <li><strong>Watch.</strong> Get told the moment a dock or mooring fills or opens.</li>
-      <li><strong>Reserve.</strong> Where it is offered, hold the space from the helm, with your boat details sent ahead.</li>
-      <li><strong>Check in and pay.</strong> With Portside Pay, at the dock's own rate, at the docks and fuel docks that take it.</li>
+      <li><strong>Read by the minute.</strong> Wave height, period and direction come from NECOFS, the UMass Dartmouth ocean model, hour by hour across the bay. Wind and sky from the National Weather Service. Portside reads them for the minute you will be on each stretch, against your boat, and works out how steep the sea is and how often the waves will meet you at your speed.</li>
     </ul>
-    <p class="fine">Live availability is shown where HarborFlo sensors or a connected dock console are in place, starting on Narragansett Bay. Everywhere else Portside shows hours, rates, time limits and how to raise the dock.</p>
+    <p class="fine">The call to go is always the captain's.</p>
+  </div>
+  <figure class="showcase">
+    <div class="devices single">
+      <div class="device"><img src="assets/shot-captains-call.jpg" alt="Captain's Call: wind you are happy in set to 20 knots, seas you are happy in set to 2 feet, with Save my settings, used for every trip until you change them"></div>
+    </div>
+    <figcaption>1 / Captain's Call, your limits, set once</figcaption>
+  </figure>
+</div>
+<div class="promise know-panel" id="dock" role="tabpanel" aria-labelledby="tab-dock" hidden>
+  <div class="promise-copy">
+    <p class="display">Real-time availability at docks and moorings, and live fuel prices.</p>
+    <p>Every way to stop in the harbor you are heading to, with what is open right now.</p>
+    <ul class="features">
+      <li><strong>Docks.</strong> How many feet are open right now. Watch the dock, or reserve the space from the helm where the dock offers it. At a first come first served dock Portside works with the dock's own rules: as you arrive you request the space and your boat details are sent to the attendant, and when the attendant accepts, you pay with one tap in Portside Pay. Tip and extend your stay from the app.</li>
+      <li><strong>Moorings.</strong> The field drawn ball by ball, open and taken. Book by the hour or for the night, then summon the launch from the app. It sends your ball number and your position to the launch operator, no radio call.</li>
+      <li><strong>Anchorages.</strong> Where to drop the hook, what is known about the bottom, and the dinghy landing ashore.</li>
+      <li><strong>Live fuel prices.</strong> At the fuel docks along your route, from the pump through Portside Pay, the attendant, or a boater who just filled up, each stamped with its source and time.</li>
+      <li><strong>Pay with Portside Pay.</strong> Dockage, moorings and fuel, at the harbor's own rate, one tap from the helm. Tips and digital receipts.</li>
+    </ul>
+    <p class="fine">Every dock card carries the dock's own information: rate, time limit, size limit, first come first served or by request, hours and contact. HarborFlo is the inventor of the dock and mooring occupancy sensors behind the live readings, patent pending. They connect to the HarborFlo Network and report over LoRaWAN, with the dock attendant's console and HarborHelper reports from boaters filling in the rest. The network is being installed across Narragansett Bay as the pilot.</p>
   </div>
   <figure class="showcase">
     <div class="devices">
-      <div class="device"><img src="assets/shot-tie-up-newport.jpg" alt="Tie up in Newport: Perrotti Park 102 feet open, Ann Street Pier 54 feet open, each from the dock attendant 2 minutes ago with the rate and stay limit, City of Newport Moorings 6 of 20 open, Brenton Cove anchorage"></div>
       <div class="device"><img src="assets/shot-dock-perrotti.jpg" alt="Perrotti Park dock card: 122 feet open, attendant 4 minutes ago, the dock traced from the satellite photo with the open gaps in feet and which ones fit a 27 foot boat"></div>
+      <div class="device"><img src="assets/shot-moorings.jpg" alt="City of Newport Moorings on the chart: twenty numbered balls, open ones ringed in aqua, taken ones navy, N-14 yours with an anchor, 6 of 20 open from the harbormaster 4 minutes ago, $30 for 4 hours, $65 a night, launch to Ann Street Pier, and Request launch"></div>
     </div>
-    <figcaption>2 / Every way to tie up in Newport, and one dock drawn to scale from the satellite</figcaption>
+    <figcaption>2 / Perrotti Park drawn from the satellite, and the Newport mooring field ball by ball</figcaption>
   </figure>
-</section>
-
-<section class="promise shell" id="waterfront">
+</div>
+<div class="promise know-panel" id="waterfront" role="tabpanel" aria-labelledby="tab-waterfront" hidden>
   <div class="promise-copy">
-    <h2 class="eyebrow">3 / Know the waterfront</h2>
-    <p class="display">Where to go, made for boaters.</p>
-    <p>The destination is anything worth seeing or doing along the waterfront. A restaurant, a beach, an ice cream stand, a gallery, a historic site, the shops in town. Portside finds them and shows how to get there by boat, and how to walk there from the dock.</p>
+    <p class="display">Dinner, and the walk to it.</p>
+    <p>Restaurants with their own dock or a short walk from a public one. Beaches, shops and things to do on a chart that is nautical on the water and a street map ashore.</p>
     <ul class="features">
-      <li><strong>Dock and dine.</strong> Restaurants with their own dock, or a short walk from a public one, with menus, reviews and the walking time from that dock.</li>
-      <li><strong>Places to go.</strong> Beaches, galleries, historic sites, shops, ice cream and things to do, sorted by what you can reach today.</li>
-      <li><strong>Hybrid chart.</strong> Nautical chart and street map in one, with buoy numbers that stay readable and your draft shaded in.</li>
+      <li><strong>Dock and dine.</strong> HarborFlo is building the largest dock and dine directory there is, each restaurant checked for its dock rules and the walk from the nearest public dock. A table and a dock space, booked together where the restaurant offers it.</li>
+      <li><strong>Menus, reviews, a table.</strong> Ratings and reviews from Yelp. Where a restaurant takes bookings on OpenTable, Resy or Toast, Portside links to its page today, and HarborFlo is in conversations with all three about booking the table alongside the dock, inside Portside.</li>
+      <li><strong>Hybrid chart.</strong> Buoys and depths on the water, streets and places on land, in one view.</li>
     </ul>
   </div>
   <figure class="showcase">
@@ -409,28 +435,54 @@ form>.button{margin-top:14px}
       <div class="device"><img src="assets/shot-eat-newport.jpg" alt="Eat in Newport: Harbor Lane Oyster House a 2 minute walk from Ann St. Pier with table times, The Boathouse Grill and Pelican Point Raw Bar with their own docks and a dock space plus table"></div>
       <div class="device"><img src="assets/shot-discover-map.jpg" alt="Discover map of Newport Harbor: docks, moorings, fuel, dine, treats, spots and shops on the chart, with the Float Plan ready to start"></div>
     </div>
-    <figcaption>3 / Eat in Newport, and the waterfront on the hybrid chart</figcaption>
+    <figcaption>3 / Eat in Newport, and the waterfront on the hybrid chart. Restaurant names and readings are examples, not real places.</figcaption>
   </figure>
+</div>
 </section>
 
 <section class="sources" id="how">
   <div class="shell">
     <p class="eyebrow">4 / Source and time</p>
     <h2 class="display">How Portside knows</h2>
-    <p>Every reading in the app, availability or price, is labeled with where it came from and when. Open means somebody or something confirmed it. Nothing is guessed and called live.</p>
+    <p>Every reading in the app, availability or price, is labeled with where it came from and when. Open means somebody or something confirmed it.</p>
+    <figure class="film">
+      <video autoplay muted loop playsinline poster="assets/harbor-poster.jpg" aria-label="Newport Harbor coming online: sensors on the docks and moorings, open and taken readouts along the dock faces, a gateway on shore, a fuel dock and an attendant console">
+        <source src="assets/harbor-connected.mp4" type="video/mp4">
+        <img src="assets/harbor-poster.jpg" alt="Newport Harbor with sensors on the docks and moorings, open and taken readouts along the dock faces, a gateway on shore and an attendant console">
+      </video>
+      <figcaption>Drawn over a photograph of Newport Harbor. The green and red readouts are what the sensors report, shown here so you can see them. Nothing lights up on the real dock.</figcaption>
+    </figure>
     <div class="source-grid">
-      <article><h3>Sensor</h3><p>Read by the dock. A small radar sensor on the dock face, or a motion sensor on the mooring ball, reports a boat there or not, with the minute it was read.</p></article>
-      <article><h3>Attendant</h3><p>Confirmed by a person. At attended docks the attendant's console is the source. When they check a boat in or free a space, your card changes.</p></article>
-      <article><h3>HarborHelper</h3><p>Reported by a boater who was just there, Waze style. Room at the dock, the price at the pump. Shown as a report with its time, never as a reading.</p></article>
+      <article><h3>Sensor</h3><p>Read by the dock. A small occupancy sensor on the dock face, or a tilt sensor on the mooring ball, reports a boat there or not, with the minute it was read. It reports over a LoRaWAN connection HarborFlo is building throughout the bay.</p></article>
+      <article><h3>Attendant</h3><p>Confirmed by a person. At attended docks the attendant's console is the source.</p></article>
+      <article><h3>QR check in</h3><p>A sign at the dock. Scan it when you tie up and Portside marks the space taken. It uses a temporary location permission, the way a fitness tracker does on a run, so when your boat leaves the dock the space goes back to open.</p></article>
+      <article><h3>HarborHelper</h3><p>Reported by a boater who was just there, Waze style. Room at the dock, the price at the pump. Shown as a report with its time.</p></article>
     </div>
-    <p class="captain">Never invent a reading. No sensor, no word. The call is always the captain's.</p>
+  </div>
+</section>
+
+<section class="rethink" id="rethink">
+  <div class="shell">
+    <p class="eyebrow">5 / The rethink from the helm</p>
+    <h2 class="display">What only Portside does.</h2>
+    <div class="rethink-grid">
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><circle cx="12" cy="9" r="2"/><path d="M7.8 13.2a6 6 0 0 1 0-8.4"/><path d="M16.2 4.8a6 6 0 0 1 0 8.4"/><path d="M5 16a10 10 0 0 1 0-14"/><path d="M19 2a10 10 0 0 1 0 14"/></svg><h3>Live docks and moorings</h3><p>HarborFlo's own occupancy sensors on the docks and mooring balls, reporting over a LoRaWAN network we build.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M6 8h7"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0v-7l-3-3"/></svg><h3>Live fuel prices</h3><p>The price at the pump, from Portside Pay fill ups and HarborHelper reports, with the date reported.</p></article>
+      <article><img class="seal" src="assets/portside-pay.svg" alt="Portside Pay seal" width="64" height="64"><h3>Portside Pay</h3><p>One tap for the dock, the mooring or the fuel, with a tip and a digital receipt. Payments by Square or Stripe.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 4V1M12 23v-3M4 12H1M23 12h-3M6.3 6.3 4.2 4.2M19.8 19.8l-2.1-2.1M6.3 17.7l-2.1 2.1M19.8 4.2l-2.1 2.1"/></svg><h3>Your boat, your limits</h3><p>Trip planning built around comfort, not just the forecast. Every stretch of your run is graded for your boat and the wind and seas you are happy in, so you know before you leave how the ride will feel.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><h3>Alerts that matter</h3><p>A small craft advisory on your water. Passage View changing against your limits while you are out. A dock you are watching opening up or filling.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><path d="M6 10v4"/></svg><h3>Sips your battery</h3><p>Passage View is watched from our servers, checked every few minutes. Runs in the background and only alerts you when something changes.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2v8a3 3 0 0 0 6 0V2"/><path d="M8 2v20"/><path d="M17 2c-2 2-3 5-3 8h3v12"/></svg><h3>Dock and dine</h3><p>A directory built restaurant by restaurant, with the dock, the walk, menus and reviews, and a link to the table.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><h3>Where boating apps thin out</h3><p>Beaches, shops and things to do once you are tied up. Curated local destinations, not databases.</p></article>
+      <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><h3>A boater's chart</h3><p>Nautical on the water, streets ashore, and the things boaters care about highlighted.</p></article>
+    </div>
   </div>
 </section>
 
 <section class="request shell" id="get-portside">
   <div class="request-panel">
     <div>
-      <p class="eyebrow">5 / Get Portside</p>
+      <p class="eyebrow">6 / Get Portside</p>
       <h2 class="display">Free, on iPhone,<br>by request.</h2>
       <p>Tell us your home port and the boat you run and we will set you up. Portside is free for boaters.</p>
       <a class="contact" href="mailto:scott@harborflo.com">scott@harborflo.com</a>
@@ -452,8 +504,9 @@ form>.button{margin-top:14px}
 </main>
 
 <footer class="shell footer">
-  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside is made by HarborFlo LLC, Lincoln, Rhode Island. Patents pending.</p></div>
+  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside developed by HarborFlo LLC, Lincoln, Rhode Island. Patents pending. Screens shown are from the app, with example readings.</p></div>
   <a href="https://harborflo.com">Run a dock, mooring field or restaurant? harborflo.com</a>
+  <p class="credits">Wave forecasts: NECOFS, UMass Dartmouth, made accessible by <a href="https://www.maracoos.org">MARACOOS</a>. More ocean data at <a href="https://oceansmap.maracoos.org">MARACOOS OceansMap</a> and the <a href="https://mariners.neracoos.org">NERACOOS Mariners Dashboard</a>. Wind and sky: National Weather Service.</p>
 </footer>
 
 <script>
@@ -492,19 +545,7 @@ form>.button{margin-top:14px}
   $('#hcap').textContent=stages[0].note;
   sync();
 })();
-(()=>{
-  const form=document.getElementById('request-form'),done=document.getElementById('done');
-  form.addEventListener('submit',e=>{e.preventDefault();
-    const v=id=>document.getElementById(id).value.trim();
-    if(!v('f-name')||!v('f-email')){done.hidden=false;done.innerHTML='Please add your name and an email so we can reply.';return;}
-    const body=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nHome port: ${v('f-port')}\nBoat: ${v('f-boat')}\n\n${v('f-notes')}`;
-    const mail='mailto:scott@harborflo.com?subject='+encodeURIComponent('Portside request - '+v('f-name'))+'&body='+encodeURIComponent(body);
-    done.hidden=false;
-    done.innerHTML=`<strong>Thanks. One more tap to send it.</strong> Your request opens in your own email, addressed to scott@harborflo.com. If that does not open, copy the text and send it any way you like.<pre id="msg"></pre><div class="row"><a class="button primary" href="${mail}">Open in email</a><button type="button" class="button secondary" id="copy">Copy the text</button><span id="copied" style="font:12px var(--mono)"></span></div>`;
-    document.getElementById('msg').textContent=body;
-    document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(body).then(()=>{document.getElementById('copied').textContent='copied';}).catch(()=>{document.getElementById('copied').textContent='select the text above and copy it';});});
-  });
-})();
+
 </script>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot, enlarged" hidden>
   <figure style="margin:0"><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
@@ -522,6 +563,35 @@ form>.button{margin-top:14px}
   });
   box.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+
+(()=>{
+  const tabs=[...document.querySelectorAll('.know-tab')];
+  const panels=[...document.querySelectorAll('.know-panel')];
+  if(!tabs.length) return;
+  const show=(k,scroll)=>{
+    tabs.forEach(t=>{const on=t.dataset.know===k;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(p=>{const on=p.id===k;p.classList.toggle('active',on);p.hidden=!on;});
+    if(scroll){document.getElementById('know').scrollIntoView({behavior:'smooth',block:'start'});}
+  };
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.know,false)));
+  const fromHash=()=>{const k=location.hash.replace('#','');if(['water','dock','waterfront'].includes(k)){show(k,true);}};
+  window.addEventListener('hashchange',fromHash);
+  document.querySelectorAll('a[href="#water"],a[href="#dock"],a[href="#waterfront"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));fromHash();}));
+  fromHash();
+})();
+(()=>{
+  const form=document.getElementById('request-form'),done=document.getElementById('done');
+  form.addEventListener('submit',e=>{e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    if(!v('f-name')||!v('f-email')){done.hidden=false;done.innerHTML='Please add your name and an email so we can reply.';return;}
+    const body=`Name: ${v('f-name')}\nEmail: ${v('f-email')}\nHome port: ${v('f-port')}\nBoat: ${v('f-boat')}\n\n${v('f-notes')}`;
+    const mail='mailto:scott@harborflo.com?subject='+encodeURIComponent('Portside request - '+v('f-name'))+'&body='+encodeURIComponent(body);
+    done.hidden=false;
+    done.innerHTML=`<strong>Thanks. One more tap to send it.</strong> Your request opens in your own email, addressed to scott@harborflo.com. If that does not open, copy the text and send it any way you like.<pre id="msg"></pre><div class="row"><a class="button primary" href="${mail}">Open in email</a><button type="button" class="button secondary" id="copy">Copy the text</button><span id="copied" style="font:12px var(--mono)"></span></div>`;
+    document.getElementById('msg').textContent=body;
+    document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(body).then(()=>{document.getElementById('copied').textContent='copied';}).catch(()=>{document.getElementById('copied').textContent='select the text above and copy it';});});
+  });
 })();
 </script>
 </body>
