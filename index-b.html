@@ -195,7 +195,7 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .know-panel.active{animation:knowIn .28s ease-out}
 @keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
-@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}.stages{grid-template-columns:1fr}.stages button{min-height:48px;grid-auto-flow:column;justify-content:start;gap:10px}}
+@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
@@ -333,7 +333,7 @@ form>.button{margin-top:14px}
           </div>
         </div>
       </figure>
-      <p class="screen-caption" id="screen-caption">Newport harbor / example readings</p>
+      <p class="screen-caption" id="screen-caption">Demo / Newport Harbor simulation</p>
       <span id="preview-status" class="sr-only" role="status"></span>
     </div>
   </div>
@@ -445,7 +445,7 @@ form>.button{margin-top:14px}
   <div class="shell">
     <p class="eyebrow">4 / Source and time</p>
     <h2 class="display">How Portside knows</h2>
-    <p>Every reading in the app, availability or price, is labeled with where it came from and when. Open means somebody or something confirmed it.</p>
+    <p>Every reading in the app, availability or price, is labeled with where it came from and when. Open means somebody or something confirmed it. The sensors are currently being tested and validated for the marine environment.</p>
     <figure class="film">
       <video autoplay muted loop playsinline poster="assets/harbor-poster.jpg" aria-label="Newport Harbor coming online: sensors on the docks and moorings, open and taken readouts along the dock faces, a gateway on shore, a fuel dock and an attendant console">
         <source src="assets/harbor-connected.mp4" type="video/mp4">
@@ -492,7 +492,7 @@ form>.button{margin-top:14px}
 </main>
 
 <footer class="shell footer">
-  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside developed by HarborFlo LLC, Lincoln, Rhode Island. Portside is a trademark of HarborFlo LLC. Patents pending. Screens shown are from the app in development with example readings. Features and availability may change before release.</p></div>
+  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside developed by HarborFlo LLC, Lincoln, Rhode Island. Portside is a trademark of HarborFlo LLC. Patents pending. This site is a demo built on a Newport Harbor simulation: the screens are from the app in development, with example readings. The sensors are currently being tested and validated for the marine environment. Features and availability may change before release.</p></div>
   <a href="https://harborflo.com">Run a dock, mooring field or restaurant? harborflo.com</a>
   <p class="credits">Wave forecasts: NECOFS, UMass Dartmouth, made accessible by <a href="https://www.maracoos.org">MARACOOS</a>. More ocean data at <a href="https://oceansmap.maracoos.org">MARACOOS OceansMap</a> and the <a href="https://mariners.neracoos.org">NERACOOS Mariners Dashboard</a>. Wind and sky: National Weather Service.</p>
 </footer>
