@@ -307,8 +307,7 @@ form>.button{margin-top:14px}
 .hphoto{animation:heroPhotoIn .9s ease-out both}
 @keyframes heroPhotoIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 .hero-stage[data-beat="2"] .hphoto::after{display:none}
-.hero-stage[data-beat="0"] .hreadings{grid-template-columns:1fr}
-.hero-stage[data-beat="0"] .hread[data-reveal="1"]{display:none}
+.hero-stage[data-beat="0"] .hread[data-reveal="1"]{visibility:hidden}
 .hero-stage[data-beat="1"] .hread[data-reveal="1"]{animation:tileIn .5s ease-out both}
 @keyframes tileIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hphoto,.hero-stage[data-beat="1"] .hread[data-reveal="1"]{animation:none}}
