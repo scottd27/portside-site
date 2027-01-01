@@ -272,7 +272,7 @@ form>.button{margin-top:14px}
 /* footer */
 .footer{border-top:1px solid var(--line);padding-block:16px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
 .footer div{display:flex;align-items:center;gap:12px}
-.footer img{width:34px;height:auto}
+.footer img,.footer .footer-mark{width:44px;height:auto;flex:none}
 .footer a{color:var(--sea);text-underline-offset:4px}
 
 @media(max-width:940px){.shell{width:calc(100% - 48px)}.hero-grid{gap:25px}.header-inner{gap:17px}.header-inner nav{gap:16px}.footer,.footer div{align-items:flex-start}.footer{flex-direction:column;gap:4px}}
@@ -288,7 +288,7 @@ form>.button{margin-top:14px}
 .hphone::after{content:"";position:absolute;top:11px;left:50%;width:108px;height:28px;margin-left:-54px;border-radius:999px;background:#000}
 .hbar{display:flex;align-items:center;justify-content:space-between;height:46px;margin-bottom:14px;padding:0 18px;background:var(--navy);color:#fff;font:800 14px/1 var(--display);letter-spacing:.06em}
 .hbar .hb{display:flex;align-items:center;gap:8px}.hbar svg{width:30px;height:23px}.hbar em{font-style:normal;color:var(--teal)}
-.hbar i{width:20px;height:20px;border:2px solid #fff;border-radius:50%;opacity:.9}
+.hbar .hicons{display:flex;align-items:center;gap:16px}.hbar .hicons svg{width:21px;height:21px;color:#fff}
 .hcard{border-radius:18px;border:1px solid #DCE3E8;background:#fff;box-shadow:0 1px 2px #0B2E4E14;min-height:0}
 .hero-stage .screen-caption{border:0;border-radius:0;background:none;margin-top:8px;padding:8px 0 0;text-align:center}
 @media(max-width:720px){.hphone{width:100%;border:0;border-radius:18px;padding:0;background:none;box-shadow:none}.hphone::before,.hphone::after,.hbar{display:none}.hcard{box-shadow:0 18px 48px #06152161}}
@@ -362,7 +362,7 @@ form>.button{margin-top:14px}
     </div>
     <div class="hero-stage" id="hero-stage" data-beat="0">
       <!-- The Newport card from the app, assembling in three beats (Figma Make, 28 Dec 2026). -->
-      <div class="hphone"><div class="hbar"><span class="hb"><svg viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#fff" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#fff" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg><b>PORT<em>SIDE</em></b></span><i aria-hidden="true"></i></div><figure class="hcard" aria-label="The Newport harbor card, building up as the tour plays">
+      <div class="hphone"><div class="hbar"><span class="hb"><svg viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#fff" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#fff" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg><b>PORT<em>SIDE</em></b></span><span class="hicons" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div><figure class="hcard" aria-label="The Newport harbor card, building up as the tour plays">
         <div class="hphoto">
           <img src="assets/newport-harbor-light.jpg" alt="Newport Harbor Light on its stone pier, the Pell Bridge in the haze behind it" onerror="this.style.display='none'">
           <div class="hlabel"><h2>Newport</h2><p>12.1 nm · 49 min</p></div>
@@ -577,7 +577,7 @@ form>.button{margin-top:14px}
 </main>
 
 <footer class="shell footer">
-  <div><img src="assets/harborflo-mark.svg" alt=""><p>Portside™ developed by HarborFlo LLC, Lincoln, Rhode Island. Portside is a trademark of HarborFlo LLC. Patents pending. This site is a demo built on a Newport Harbor simulation: the screens are from the app in development, with example readings. The sensors are currently being tested and validated for the marine environment. Features and availability may change before release.</p></div>
+  <div><svg class="footer-mark" role="img" aria-label="Portside" viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#10283E" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#10283E" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg><p>Portside™ developed by HarborFlo LLC, Lincoln, Rhode Island. Portside is a trademark of HarborFlo LLC. Patents pending. This site is a demo built on a Newport Harbor simulation: the screens are from the app in development, with example readings. The sensors are currently being tested and validated for the marine environment. Features and availability may change before release.</p></div>
   <a href="https://harborflo.com">Run a dock, mooring field or restaurant? harborflo.com</a>
   <p class="credits">Wave forecasts: NECOFS, UMass Dartmouth, made accessible by <a href="https://www.maracoos.org">MARACOOS</a>. More ocean data at <a href="https://oceansmap.maracoos.org">MARACOOS OceansMap</a> and the <a href="https://mariners.neracoos.org">NERACOOS Mariners Dashboard</a>. Wind and sky: National Weather Service.</p>
 </footer>
