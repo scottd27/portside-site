@@ -271,6 +271,29 @@ form>.button{margin-top:14px}
 @media(max-width:720px){.shell{width:calc(100% - 36px)}.header-inner{flex-wrap:wrap;justify-content:space-between;gap:0;min-height:auto;padding-top:10px}.header-inner nav{order:1;margin:2px 0 0;width:100%;justify-content:space-between;gap:6px}.hero-grid,.promise,.request-panel{grid-template-columns:1fr}.hero-grid{padding-block:35px 28px}.chart{min-height:420px}.hero-device{width:160px}.promise{padding-block:40px;gap:26px}.reverse .showcase{grid-column:auto;grid-row:auto}.sources,.request{padding-block:38px}.source-grid{grid-template-columns:1fr;gap:9px}.request-panel{gap:25px}}
 @media(max-width:400px){.form-grid{grid-template-columns:1fr}.header-inner nav{flex-wrap:wrap;justify-content:flex-start;column-gap:14px}.devices .device{border-radius:20px}.stages button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hero-story,.hero-device img{transition:none}}
+
+/* Hero: the harbor card on an iPhone, like the timeline phones. Bezel goes away on small screens. */
+.hero-grid{align-items:start}
+.hphone{position:relative;width:min(100%,392px);margin-inline:auto;border:5px solid #101820;border-radius:44px;background:#F0F3F5;overflow:hidden;box-shadow:0 30px 60px -20px #061521;padding:0 11px 22px}
+.hphone::before{content:"";display:block;height:52px;background:var(--navy)}
+.hphone::before,.hbar{margin-inline:-11px}
+.hphone::after{content:"";position:absolute;top:11px;left:50%;width:108px;height:28px;margin-left:-54px;border-radius:999px;background:#000}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:46px;margin-bottom:14px;padding:0 18px;background:var(--navy);color:#fff;font:800 14px/1 var(--display);letter-spacing:.06em}
+.hbar .hb{display:flex;align-items:center;gap:8px}.hbar svg{width:30px;height:23px}.hbar em{font-style:normal;color:var(--teal)}
+.hbar i{width:20px;height:20px;border:2px solid #fff;border-radius:50%;opacity:.9}
+.hcard{border-radius:18px;border:1px solid #DCE3E8;background:#fff;box-shadow:0 1px 2px #0B2E4E14;min-height:0}
+.hreadings{gap:8px;border-radius:0;overflow:visible}
+.hread,.hread.filling{background:#fff;border:1px solid #E1E7EC;border-radius:14px;padding:11px 12px}
+.hread h3{font-size:13px;font-weight:650;color:#445B6A}
+.htime{color:#66798A;font-size:12.5px}
+.hval{display:inline-block;margin-top:6px!important;padding:3px 11px;border-radius:999px;font-size:15px;font-weight:750;letter-spacing:0;color:#0B2E4E;background:#D6F1E5}
+.hread.filling .hval{background:#FFEDA8}
+.hnote{color:#445B6A;margin-top:8px!important}
+.hcounts li{background:#fff;border-color:#E1E7EC;border-radius:12px;min-height:50px}
+.hplan{border-radius:12px;background:#0B2E4E;color:#fff;border-color:#0B2E4E}
+.hlive{background:#fff;border-color:#D7DFE5;color:#076B71}
+.hero-stage .screen-caption{border:0;border-radius:0;background:none;margin-top:8px;padding:8px 0 0;text-align:center}
+@media(max-width:720px){.hphone{width:100%;border:0;border-radius:18px;padding:0;background:none;box-shadow:none}.hphone::before,.hphone::after,.hbar{display:none}.hcard{box-shadow:0 18px 48px #06152161}}
 </style>
 </head>
 <body id="top">
@@ -312,7 +335,7 @@ form>.button{margin-top:14px}
     </div>
     <div class="hero-stage" id="hero-stage" data-beat="0">
       <!-- The Newport card from the app, assembling in three beats (Figma Make, 28 Dec 2026). -->
-      <figure class="hcard" aria-label="The Newport harbor card, building up as the tour plays">
+      <div class="hphone"><div class="hbar"><span class="hb"><svg viewBox="0 0 73 56" aria-hidden="true"><path d="M19 18C29 7 42 5 58 14C47 10 38 11 30 14C26 15 22 17 19 18ZM39 17C49 14 58 17 65 21C56 18 49 17 39 17Z" fill="#fff" fill-rule="evenodd"/><path d="M3 21C18 18 29 19 43 23C55 26 63 29 71 26C64 31 56 31 43 27C29 23 18 22 10 25C13 29 18 34 24 36C14 35 7 29 3 21ZM13 27C21 25 29 26 36 29C26 28 20 29 17 30Z" fill="#fff" fill-rule="evenodd"/><path d="M2 39C12 36 19 39 29 43C43 49 56 46 71 38C61 48 47 52 33 49C20 45 13 39 2 39Z" fill="#55CED7"/></svg><b>PORT<em>SIDE</em></b></span><i aria-hidden="true"></i></div><figure class="hcard" aria-label="The Newport harbor card, building up as the tour plays">
         <div class="hphoto" data-reveal="2">
           <img src="assets/newport-harbor-light.jpg" alt="Newport Harbor Light on its stone pier, the Pell Bridge in the haze behind it" onerror="this.style.display='none'">
           <div class="hlabel"><h2>Newport</h2><p>12.1 nm · 49 min</p></div>
@@ -339,7 +362,7 @@ form>.button{margin-top:14px}
             <div class="hplan"><span aria-hidden="true">+</span> Add to Float Plan</div>
           </div>
         </div>
-      </figure>
+      </figure></div>
       <p class="screen-caption" id="screen-caption">Newport Harbor / example readings</p>
       <span id="preview-status" class="sr-only" role="status"></span>
     </div>
