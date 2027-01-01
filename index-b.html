@@ -75,28 +75,38 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .tour-progress div{height:100%;background:var(--teal);transform-origin:left;transform:scaleX(0)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero-note{color:#B6CBD9;letter-spacing:.035em;margin-top:22px}
+.hero-built{margin:14px 0 0;font:500 15px/1.4 var(--display);color:#DCE8EF}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notify{display:flex;gap:8px;margin-top:14px;max-width:520px}
+.notify input{flex:1;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #40576A;border-radius:8px;background:#fff;color:var(--ink);font-size:16px}
+.notify .button{white-space:nowrap}
+.notify-done{flex-basis:100%;margin:6px 0 0;font-size:14px;color:#DCE8EF}
+.notify-dark input{border-color:#40576A}
+@media(max-width:560px){.notify{flex-wrap:wrap}.notify .button{width:100%}}
+
 .hero-note span{color:var(--teal);padding-inline:3px}
 .hero-preview{border:1px solid #40617A;border-radius:14px;background:var(--navy2);overflow:hidden;min-width:0}
 .chart{position:relative;display:grid;place-items:center;min-height:470px;background:radial-gradient(ellipse at center,#214B68,#142D47)}
 .chart-art{position:absolute;inset:0;width:100%;height:100%}
 .chart-label{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;gap:8px;color:#BCE9EC;font-size:12px}
 .device{position:relative;border:5px solid #101820;border-radius:27px;overflow:hidden;background:#152D4C;aspect-ratio:1206/2622;box-shadow:0 16px 29px -13px #071C35A3;min-width:0}
-.device img{width:100%;height:100%;object-fit:cover}
+.device img,.device video{width:100%;height:100%;object-fit:cover;display:block}
 .device.scrolls img{height:auto;object-fit:fill;animation:phoneScroll 11s ease-in-out infinite alternate;animation-delay:1.5s}
 /* One trip, start to finish: the proof after the promise. Four phones on a timeline. */
 .trip{padding-block:64px 56px;border-bottom:1px solid var(--line)}
 .trip-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:34px}
 .trip-head h2{margin:10px 0 0;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
 .trip-head p{margin:0;color:var(--muted);max-width:50ch}
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,30px)}
-.timeline::before{content:"";position:absolute;left:4%;right:4%;top:11px;height:2px;background:linear-gradient(90deg,var(--line),var(--sea),var(--line))}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3vw,44px) clamp(28px,4vw,60px)}
+.timeline::before{display:none}
 .stop{position:relative;padding-top:34px}
 .stop::before{content:"";position:absolute;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--sea)}
-.stop .device{width:min(100%,215px);margin-inline:auto}
+.stop .device{width:min(100%,360px);margin-inline:auto}
 .stop .when{font:600 12.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--sea);text-align:center;margin:0 0 12px}
 .stop h3{margin:14px 0 4px;font-size:17px;letter-spacing:-.02em;text-align:center}
 .stop p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;text-align:center}
-@media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.timeline::before{display:none}.stop::before{display:none}.stop{padding-top:0}}
+@media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.stop::before{display:none}.stop{padding-top:0}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr}.stop .device{width:min(100%,300px)}}
 /* The fifth stop is the place itself: the photo, wide, after the four phones. */
 .arrived{margin-top:38px;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--navy);min-height:300px;aspect-ratio:21/9}
 .arrived img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
@@ -158,7 +168,7 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 @keyframes photoIn{from{opacity:1}to{opacity:0}}
 .hero-stage .screen-caption{border:1px solid #40617A;border-radius:0 0 14px 14px;margin-top:-1px;border-top:0}
 @media(prefers-reduced-motion:reduce){.hcard [data-reveal]{opacity:1!important;transform:none!important;transition:none}.hero-stage .hphoto::after{display:none}}
-@media(max-width:720px){.hero-stage{justify-self:start}.hcard{min-height:0}}
+@media(max-width:720px){.hero-stage{justify-self:start}.hcard{min-height:0}.hcard [data-reveal]{position:absolute;pointer-events:none}.hcard .hphoto[data-reveal]{position:relative}.hero-stage[data-beat="0"] [data-reveal="0"],.hero-stage[data-beat="1"] [data-reveal="0"],.hero-stage[data-beat="1"] [data-reveal="1"],.hero-stage[data-beat="2"] [data-reveal]{position:relative;pointer-events:auto}.hero-stage:not([data-beat="2"]) .hphoto{min-height:0;height:0;padding:0;border:0}.hcap-wrap{min-height:0}.hbody{position:relative}}
 /* B: the three words as pills in the water section, and a showcase that waits for its picture */
 .words{display:flex;gap:8px;margin:14px 0 6px}
 .words .w{padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:#0B2E4E}
@@ -195,7 +205,7 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .know-panel.active{animation:knowIn .28s ease-out}
 @keyframes knowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.know-panel.active{animation:none}}
-@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}}
+@media(max-width:560px){.know-tabs{grid-template-columns:1fr}.know-tab{min-height:64px}.stages{grid-template-columns:1fr}.stages button{min-height:46px;grid-auto-flow:column;justify-content:start;gap:10px}}
 .promise{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,7vw,100px);padding-block:72px;border-bottom:1px solid var(--line)}
 .promise:last-of-type{border-bottom:0}
 .promise-copy>p:not(.display){color:var(--muted)}
@@ -302,6 +312,13 @@ form>.button{margin-top:14px}
         <a class="button secondary" id="hero-details" href="#trip">See how it works</a>
       </div>
       <p class="hero-note">Free for boaters <span>·</span> iPhone and Android <span>·</span> Beta testing spring 2027</p>
+      <p class="hero-built">Built on Narragansett Bay by boaters, for boaters.</p>
+      <form class="notify" action="#" novalidate aria-label="Tell me when Portside is available">
+        <label class="sr-only" for="notify-email">Email</label>
+        <input id="notify-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="button primary" type="submit">Tell me when Portside is available</button>
+        <p class="notify-done" hidden>Thanks. We will write to you the day it is ready.</p>
+      </form>
     </div>
     <div class="hero-stage" id="hero-stage" data-beat="0">
       <!-- The Newport card from the app, assembling in three beats (Figma Make, 28 Dec 2026). -->
@@ -362,7 +379,7 @@ form>.button{margin-top:14px}
     </article>
     <article class="stop">
       <p class="when">Alerts</p>
-      <div class="devices single" style="padding:0;background:none"><div class="device"><img src="assets/shot-changes-newport.jpg" alt="The trip card at Newport: the forecast changed since you left, Perrotti Park 102 feet open from the dock attendant 2 minutes ago, Check in at Perrotti Park"></div></div>
+      <div class="devices single" style="padding:0;background:none"><div class="device"><video autoplay muted loop playsinline preload="metadata" poster="assets/alert-poster.jpg" aria-label="Leaving Fairwinds for Newport: the trip starts, a strip appears saying the forecast changed since you left and Off Usher Point is now lively, and the card opens with the detail"><source src="assets/alert-arriving.mp4" type="video/mp4"></video></div></div>
       <h3>Told when something changes</h3>
       <p>If the forecast moves on your route, a warning is issued for water you will cross, or your dock fills, the trip card says what changed and where.</p>
     </article>
@@ -456,7 +473,7 @@ form>.button{margin-top:14px}
     <div class="source-grid">
       <article><h3>Sensor</h3><p>Read by the dock. A small occupancy sensor on the dock face, or a tilt sensor on the mooring ball, reports a boat there or not, with the minute it was read. It reports over a LoRaWAN connection HarborFlo is building throughout the bay.</p></article>
       <article><h3>Attendant</h3><p>Confirmed by a person. At attended docks the attendant's console is the source.</p></article>
-      <article><h3>QR check in</h3><p>A sign at the dock. Scan it when you tie up and Portside marks the space taken. It uses a temporary location permission, the way a fitness tracker does on a run, so when your boat leaves the dock the space goes back to open.</p></article>
+      <article><h3>QR check in</h3><p>A sign at the dock. Scan it when you tie up and Portside marks the space taken. In trip mode Portside uses a temporary location permission, the way a fitness tracker does on a run, so when your boat leaves the dock the space goes back to open.</p></article>
       <article><h3>HarborHelper</h3><p>Reported by a boater who was just there, Waze style. Room at the dock, the price at the pump. Shown as a report with its time.</p></article>
     </div>
   </div>
@@ -486,6 +503,12 @@ form>.button{margin-top:14px}
       <p class="eyebrow">6 / Get Portside</p>
       <h2 class="display">Free for boaters.<br>iPhone and Android.</h2>
       <p>Beta testing spring 2027.</p>
+      <form class="notify notify-dark" action="#" novalidate aria-label="Tell me when Portside is available">
+        <label class="sr-only" for="notify-email-2">Email</label>
+        <input id="notify-email-2" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="button primary" type="submit">Tell me when Portside is available</button>
+        <p class="notify-done" hidden>Thanks. We will write to you the day it is ready.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -567,6 +590,23 @@ form>.button{margin-top:14px}
   window.addEventListener('hashchange',fromHash);
   document.querySelectorAll('a[href="#water"],a[href="#dock"],a[href="#waterfront"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));fromHash();}));
   fromHash();
+})();
+
+(()=>{
+  document.querySelectorAll('form.notify').forEach(form=>{
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const input=form.querySelector('input[type="email"]');
+      const v=(input.value||'').trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){input.focus();input.setAttribute('aria-invalid','true');return;}
+      input.removeAttribute('aria-invalid');
+      const subject=encodeURIComponent('Tell me when Portside is available');
+      const body=encodeURIComponent('Please let me know when Portside is available.\n\nEmail: '+v+'\n');
+      window.location.href='mailto:scott@harborflo.com?subject='+subject+'&body='+body;
+      const done=form.querySelector('.notify-done'); if(done){done.hidden=false;}
+      input.value='';
+    });
+  });
 })();
 </script>
 </body>
