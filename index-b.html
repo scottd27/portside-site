@@ -292,6 +292,20 @@ form>.button{margin-top:14px}
 .hcard{border-radius:18px;border:1px solid #DCE3E8;background:#fff;box-shadow:0 1px 2px #0B2E4E14;min-height:0}
 .hero-stage .screen-caption{border:0;border-radius:0;background:none;margin-top:8px;padding:8px 0 0;text-align:center}
 @media(max-width:720px){.hphone{width:100%;border:0;border-radius:18px;padding:0;background:none;box-shadow:none}.hphone::before,.hphone::after,.hbar{display:none}.hcard{box-shadow:0 18px 48px #06152161}}
+
+/* 6: the intelligence, with the alert clip beside it */
+.why{padding:62px 0;background:#F3F7F8;border-top:1px solid var(--line)}
+.why-top{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.why-lead{font-size:17px;line-height:1.6;color:var(--ink);max-width:60ch;margin:14px 0 0}
+.why-phone{margin:0;text-align:center}
+.why-phone .device{width:min(100%,280px);margin-inline:auto}
+.why-phone figcaption{margin-top:12px;font:400 13.5px/1.5 var(--display);letter-spacing:0;text-transform:none;color:var(--muted)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.why-grid article{padding:20px 22px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.why-grid h3{font-size:18px;margin:0 0 6px}
+.why-grid p{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+@media(max-width:860px){.why-top{grid-template-columns:1fr}.why-phone .device{width:min(100%,240px)}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -514,10 +528,32 @@ form>.button{margin-top:14px}
   </div>
 </section>
 
+<section class="why" id="why" aria-label="Nothing else watches your trip">
+  <div class="shell">
+    <div class="why-top">
+      <div>
+        <p class="eyebrow">6 / The part nobody else is building</p>
+        <h2 class="display">Nothing else watches your trip.</h2>
+        <p class="why-lead">Every app on the market shows you a chart and a weather layer and leaves the conclusion to you. Portside reads the two together, for your boat and your limits, and keeps reading while you are out. It says what it finds: the water off the point picks up at 2:00, so the settled window home closes at 1:45. The run back reads settled. It does not decide for you.</p>
+      </div>
+      <figure class="why-phone">
+        <div class="device"><video autoplay muted loop playsinline preload="metadata" poster="assets/alert-poster.jpg" aria-label="An alert arriving underway: the forecast changed since you left and Off Usher Point is now lively"><source src="assets/alert-arriving.mp4" type="video/mp4"></video></div>
+        <figcaption>An alert arriving underway. The forecast moved on the route, and the card says where and when.</figcaption>
+      </figure>
+    </div>
+    <div class="why-grid">
+      <article><h3>One app for the whole day</h3><p>Today a run to Newport takes a chart app, a weather app, a phone call or a booking site for the dock, then Google, Yelp and OpenTable for dinner, and the restaurant's own website to find out whether it even has a dock. Then a card handed across the water to the attendant. None of it talks to each other. Portside handles the day in one place. Nothing to juggle, nothing to subscribe to.</p></article>
+      <article><h3>The dock before you get there</h3><p>Today a boater runs 45 minutes to a waterfront restaurant, rounds the point and finds the dock full, then circles, rafts up or turns around hungry. Portside shows the dock's live reading before you leave, from a sensor, the attendant or a boater who was just there. If it fills while you are underway, it says so and shows you the next one.</p></article>
+      <article><h3>A connected bay</h3><p>Dock and mooring sensors exist in Europe as closed systems sold marina by marina, tied to one vendor's dashboard and invisible to the boater on the water. Nothing like it exists in the United States. Portside's route is low-cost, long-life sensors on the dock face and the mooring ball, reporting over an open LoRaWAN network HarborFlo is building across the whole bay, so a single unit on a town dock shows up in the app a boater already uses to plan the day. The dock pays a small fee for the live layer. The boater pays nothing.</p></article>
+      <article><h3>Why we can do this</h3><p>HarborFlo is the same company behind the app, the sensing methods and the network, so the dock's reading, the boater's screen and the attendant's console are one system, not three vendors. Patents pending. Boaters first, built and tested on Narragansett Bay, on our own boat.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="request shell" id="get-portside">
   <div class="request-panel">
     <div>
-      <p class="eyebrow">6 / Get Portside</p>
+      <p class="eyebrow">7 / Get Portside</p>
       <h2 class="display">Free for boaters.<br>iPhone and Android.</h2>
       <p>Beta testing spring 2027.</p>
       <form class="notify notify-dark" action="#" novalidate aria-label="Tell me when Portside is available">
