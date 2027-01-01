@@ -98,15 +98,19 @@ h1 em{display:block;color:var(--teal);font-style:normal}
 .trip-head h2{margin:10px 0 0;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.02}
 .trip-head p{margin:0;color:var(--muted);max-width:50ch}
 .timeline{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3vw,44px) clamp(28px,4vw,60px)}
+.timeline{--tl-gap:clamp(28px,4vw,60px)}
 .timeline::before{display:none}
+/* a line from each left stop to its right neighbour, through the dots */
+.stop:nth-child(odd)::after{content:"";position:absolute;top:11px;left:50%;width:calc(100% + var(--tl-gap));height:2px;background:linear-gradient(90deg,var(--sea),var(--line));z-index:0}
+.stop::before{z-index:1}
 .stop{position:relative;padding-top:34px}
 .stop::before{content:"";position:absolute;top:4px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);border:3px solid var(--sea)}
 .stop .device{width:min(100%,360px);margin-inline:auto}
 .stop .when{font:600 12.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--sea);text-align:center;margin:0 0 12px}
 .stop h3{margin:14px 0 4px;font-size:17px;letter-spacing:-.02em;text-align:center}
 .stop p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;text-align:center}
-@media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.stop::before{display:none}.stop{padding-top:0}}
-@media(max-width:560px){.timeline{grid-template-columns:1fr}.stop .device{width:min(100%,300px)}}
+@media(max-width:860px){.trip-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:34px}.stop::before,.stop:nth-child(odd)::after{display:none}.stop{padding-top:0}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr}.stop .device{width:min(100%,300px)}.stop:nth-child(odd)::after{display:none}}
 /* The fifth stop is the place itself: the photo, wide, after the four phones. */
 .arrived{margin-top:38px;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--navy);min-height:300px;aspect-ratio:21/9}
 .arrived img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
